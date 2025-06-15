@@ -1786,4 +1786,9 @@
   <ItemGroup>
     <Library Include="libraries\lib\glfw3.lib" />
   </ItemGroup>
+  <ItemGroup>
+    <Image Include="assets\board\kayu v2.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+  </ItemGroup>
 </Project>
