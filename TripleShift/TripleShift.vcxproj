@@ -173,11 +173,6 @@
     <ClCompile Include="core\graphics_pipeline\Texture.cpp" />
     <ClCompile Include="core\graphics_pipeline\VAO.cpp" />
     <ClCompile Include="core\graphics_pipeline\VBO.cpp" />
-    <ClCompile Include="core\patterns\decorator.cpp" />
-    <ClCompile Include="core\patterns\factory.cpp" />
-    <ClCompile Include="core\patterns\observer.cpp" />
-    <ClCompile Include="core\patterns\singleton.cpp" />
-    <ClCompile Include="core\patterns\state.cpp" />
     <ClCompile Include="game\level\Level.cpp" />
     <ClCompile Include="game\time\TurnTimer.cpp" />
     <ClCompile Include="glad.c" />
