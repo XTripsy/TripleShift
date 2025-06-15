@@ -1,0 +1,68 @@
+#include <iostream>
+#include <functional>
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include <imgui/imgui.h>
+#include <imgui/imgui_impl_glfw.h>
+#include <imgui/imgui_impl_opengl3.h>
+
+#include "GameManager.h"
+#include "InputManager.h"
+
+#include "Level.h"
+
+#include "MainMenuState.h"
+
+void MainMenuState::InputTest()
+{
+	std::cout << "---------------------------------Input" << std::endl;
+	GameManager::GetInstance().GetGameState().ChangeState(EGameState::eGameplayPlayerOne);
+}
+
+void MainMenuState::iEnter()
+{
+	std::cout << "UPDATE MAIN MENU" << std::endl;
+
+	InputManager::GetInstance().BindKeyFunction(std::bind(&MainMenuState::InputTest, this), GLFW_KEY_A, EInputEventType::ePress, EGameState::eMainMenu);
+
+	level = new Level();
+	level->LoadLevel("mainmenu_level.json");
+}
+
+void MainMenuState::iUpdateLogic()
+{
+	if (level->GetButtonIsClicked("play"))
+		GameManager::GetInstance().GetGameState().ChangeState(EGameState::eGameplayPlayerOne);
+
+	if (level->GetButtonIsClicked("exit"))
+		glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);
+}
+
+void MainMenuState::iUpdateRenderObject()
+{
+	glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+}
+
+void MainMenuState::iUpdateRenderUI()
+{
+	ImGui::SetNextWindowPos(ImVec2(10, GameManager::GetInstance().GetSizeWindow().y / 2));
+	ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
+	ImGui::SetNextWindowBgAlpha(0.0f);
+	ImGui::Begin("##InvisibleWindow", nullptr,
+		ImGuiWindowFlags_NoTitleBar |
+		ImGuiWindowFlags_NoResize |
+		ImGuiWindowFlags_AlwaysAutoResize |
+		ImGuiWindowFlags_NoScrollbar |
+		ImGuiWindowFlags_NoScrollWithMouse |
+		ImGuiWindowFlags_NoBackground
+	);
+
+	level->UpdateRenderUI();
+
+	ImGui::End();
+}
+
+void MainMenuState::iExit()
+{
+
+}

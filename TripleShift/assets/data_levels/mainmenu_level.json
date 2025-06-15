@@ -1,0 +1,37 @@
+{
+    "Object": {
+
+    },
+
+    "UI": {
+
+        "textblock": {
+            "title": {
+                "label": "TripleShift",
+                "size": 2
+            }
+        },
+
+        "button": {
+            "play": {
+                "label": "play",
+                "size": [ 150, 20 ]
+            },
+
+            "settings": {
+                "label": "settings",
+                "size": [ 150, 20 ]
+            },
+
+            "credits": {
+                "label": "credits",
+                "size": [ 150, 20 ]
+            },
+
+            "exit": {
+                "label": "exit",
+                "size": [ 150, 20 ]
+            }
+        }
+    }
+}
