@@ -3,19 +3,14 @@
 
 #include "state.h"
 
-class Level;
-
 class MainMenuState : public state
 {
 public:
-	MainMenuState() = default;
+	MainMenuState();
 	~MainMenuState() = default;
 
 private:
 	void InputTest();
-
-private:
-	Level* level;
 
 public:
 	virtual void iEnter() override;

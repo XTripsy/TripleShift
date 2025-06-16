@@ -6,7 +6,7 @@
 class PauseState : public state
 {
 public:
-	PauseState() = default;
+	PauseState();
 	~PauseState() = default;
 
 private:

@@ -6,6 +6,11 @@
 
 #include "GameOverState.h"
 
+GameOverState::GameOverState()
+{
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameOverState::Exit, this), GLFW_KEY_A, EInputEventType::ePress, EGameState::eGameOver);
+}
+
 void GameOverState::Exit()
 {
 	std::cout << "-------------------------exit" << std::endl;
@@ -15,7 +20,6 @@ void GameOverState::Exit()
 void GameOverState::iEnter()
 {
 	std::cout << "ENTER GAMEOVER" << std::endl;
-	InputManager::GetInstance().BindKeyFunction(std::bind(&GameOverState::Exit, this), GLFW_KEY_A, EInputEventType::ePress, EGameState::eGameOver);
 }
 
 void GameOverState::iUpdateLogic()

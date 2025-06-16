@@ -1,40 +1,18 @@
 #ifndef LEVEL_H
 #define LEVEL_H
 
-#include <string>
-#include <imgui/imgui.h>
 #include <nlohmann/json.hpp>
+#include "TextBlock.h"
+#include "Button.h"
+
 using json = nlohmann::json;
 
-struct TextBlock
-{
-    std::string label;
-    float size;
-
-    void Draw()
-    {
-        ImGui::SetWindowFontScale(size);
-        ImGui::Text(label.c_str());
-        ImGui::SetWindowFontScale(1);
-    }
-};
-
-struct Button 
-{
-    std::string label;
-    ImVec2 size;
-    bool bIsClicked;
-
-    void Draw() 
-    {
-        bIsClicked = ImGui::Button(label.c_str(), size);
-    }
-};
+class Entity;
 
 class Level
 {
 public:
-	Level() = default;
+    Level();
 	~Level() = default;
 
 public:
@@ -42,6 +20,8 @@ public:
     void UpdateRenderObject();
 	void UpdateRenderUI();
 
+    Entity* GetEntity();
+    void CreateEntity();
     bool GetButtonIsClicked(std::string button);
 
 private:
@@ -50,6 +30,9 @@ private:
 
 private:
     json data;
+
+    Entity* entity;
+
     std::unordered_map<std::string, TextBlock> mTextBlocks;
     std::unordered_map<std::string, Button> mButtons;
 

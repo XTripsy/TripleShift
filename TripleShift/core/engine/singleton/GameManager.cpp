@@ -4,7 +4,9 @@ void GameManager::CreateMainWindow(float x, float y)
 {
 	if (window) return;
 	v2Size_window = new glm::vec2(x, y);
+	glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
 	window = glfwCreateWindow(v2Size_window->x, v2Size_window->y, "TripleShift", NULL, NULL);
+	glfwSetWindowPos(window, 100, 100);
 }
 
 GLFWwindow* GameManager::GetWindow()
@@ -15,6 +17,16 @@ GLFWwindow* GameManager::GetWindow()
 glm::vec2& GameManager::GetSizeWindow()
 {
 	return *v2Size_window;
+}
+
+void GameManager::SetIsExit(bool value)
+{
+	bIsExit = value;
+}
+
+bool GameManager::GetIsExit()
+{
+	return bIsExit;
 }
 
 GameState& GameManager::GetGameState()

@@ -6,7 +6,7 @@
 class GameOverState : public state
 {
 public:
-	GameOverState() = default;
+	GameOverState();
 	~GameOverState() = default;
 
 private:

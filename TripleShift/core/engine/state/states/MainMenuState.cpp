@@ -10,22 +10,28 @@
 #include "InputManager.h"
 
 #include "Level.h"
+#include "Entity.h"
+#include "Transform.h"
 
 #include "MainMenuState.h"
+
+MainMenuState::MainMenuState()
+{
+	InputManager::GetInstance().BindKeyFunction(std::bind(&MainMenuState::InputTest, this), GLFW_KEY_TAB, EInputEventType::ePress, EGameState::eMainMenu);
+
+	level = new Level();
+}
 
 void MainMenuState::InputTest()
 {
 	std::cout << "---------------------------------Input" << std::endl;
-	GameManager::GetInstance().GetGameState().ChangeState(EGameState::eGameplayPlayerOne);
+	Transform* t = level->GetEntity()->GetComponent<Transform>(1);
+	std::cout << t->x << "|" << t->y << std::endl;
 }
 
 void MainMenuState::iEnter()
 {
 	std::cout << "UPDATE MAIN MENU" << std::endl;
-
-	InputManager::GetInstance().BindKeyFunction(std::bind(&MainMenuState::InputTest, this), GLFW_KEY_A, EInputEventType::ePress, EGameState::eMainMenu);
-
-	level = new Level();
 	level->LoadLevel("mainmenu_level.json");
 }
 
@@ -35,7 +41,10 @@ void MainMenuState::iUpdateLogic()
 		GameManager::GetInstance().GetGameState().ChangeState(EGameState::eGameplayPlayerOne);
 
 	if (level->GetButtonIsClicked("exit"))
+	{
+		GameManager::GetInstance().SetIsExit(true);
 		glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);
+	}
 }
 
 void MainMenuState::iUpdateRenderObject()

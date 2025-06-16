@@ -93,7 +93,7 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(projectDir)assets/data_levels;$(projectDir)game/entity;$(projectDir)game/level;$(projectDir)game/time;$(projectDir)core/engine/input;$(projectDir)core/engine/state/states;$(projectDir)core/engine/state;$(projectDir)core/engine/singleton;$(projectDir)core/engine/observer;$(projectDir)core/engine/factory;$(projectDir)core/engine/decorator;$(projectDir)core/patterns;$(projectDir)core/engine;$(projectDir)core/graphics_pipeline;$(projectDir)core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(projectDir)game/entity;$(projectDir)game/entity/systems;$(projectDir)game/entity/components;$(projectDir)assets/data_levels;$(projectDir)game/level;$(projectDir)game/time;$(projectDir)core/engine/input;$(projectDir)core/engine/state/states;$(projectDir)core/engine/state;$(projectDir)core/engine/singleton;$(projectDir)core/engine/observer;$(projectDir)core/engine/factory;$(projectDir)core/engine/decorator;$(projectDir)core/patterns;$(projectDir)core/engine;$(projectDir)core/graphics_pipeline;$(projectDir)core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -110,7 +110,7 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(projectDir)assets/data_levels;$(projectDir)game/entity;$(projectDir)game/level;$(projectDir)game/time;$(projectDir)core/engine/input;$(projectDir)core/engine/state/states;$(projectDir)core/engine/state;$(projectDir)core/engine/singleton;$(projectDir)core/engine/observer;$(projectDir)core/engine/factory;$(projectDir)core/engine/decorator;$(projectDir)core/patterns;$(projectDir)core/engine;$(projectDir)core/graphics_pipeline;$(projectDir)core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(projectDir)game/entity;$(projectDir)game/entity/systems;$(projectDir)game/entity/components;$(projectDir)assets/data_levels;$(projectDir)game/level;$(projectDir)game/time;$(projectDir)core/engine/input;$(projectDir)core/engine/state/states;$(projectDir)core/engine/state;$(projectDir)core/engine/singleton;$(projectDir)core/engine/observer;$(projectDir)core/engine/factory;$(projectDir)core/engine/decorator;$(projectDir)core/patterns;$(projectDir)core/engine;$(projectDir)core/graphics_pipeline;$(projectDir)core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -127,7 +127,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(projectDir)assets/data_levels;$(projectDir)game/entity;$(projectDir)game/level;$(projectDir)game/time;$(projectDir)core/engine/input;$(projectDir)core/engine/state/states;$(projectDir)core/engine/state;$(projectDir)core/engine/singleton;$(projectDir)core/engine/observer;$(projectDir)core/engine/factory;$(projectDir)core/engine/decorator;$(projectDir)core/patterns;$(projectDir)core/engine;$(projectDir)core/graphics_pipeline;$(projectDir)core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(projectDir)game/entity;$(projectDir)game/entity/systems;$(projectDir)game/entity/components;$(projectDir)assets/data_levels;$(projectDir)game/level;$(projectDir)game/time;$(projectDir)core/engine/input;$(projectDir)core/engine/state/states;$(projectDir)core/engine/state;$(projectDir)core/engine/singleton;$(projectDir)core/engine/observer;$(projectDir)core/engine/factory;$(projectDir)core/engine/decorator;$(projectDir)core/patterns;$(projectDir)core/engine;$(projectDir)core/graphics_pipeline;$(projectDir)core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -144,7 +144,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(projectDir)assets/data_levels;$(projectDir)game/entity;$(projectDir)game/level;$(projectDir)game/time;$(projectDir)core/engine/input;$(projectDir)core/engine/state/states;$(projectDir)core/engine/state;$(projectDir)core/engine/singleton;$(projectDir)core/engine/observer;$(projectDir)core/engine/factory;$(projectDir)core/engine/decorator;$(projectDir)core/patterns;$(projectDir)core/engine;$(projectDir)core/graphics_pipeline;$(projectDir)core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(projectDir)game/entity;$(projectDir)game/entity/systems;$(projectDir)game/entity/components;$(projectDir)assets/data_levels;$(projectDir)game/level;$(projectDir)game/time;$(projectDir)core/engine/input;$(projectDir)core/engine/state/states;$(projectDir)core/engine/state;$(projectDir)core/engine/singleton;$(projectDir)core/engine/observer;$(projectDir)core/engine/factory;$(projectDir)core/engine/decorator;$(projectDir)core/patterns;$(projectDir)core/engine;$(projectDir)core/graphics_pipeline;$(projectDir)core;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -210,6 +210,11 @@
     <ClInclude Include="core\patterns\observer.h" />
     <ClInclude Include="core\patterns\singleton.h" />
     <ClInclude Include="core\patterns\state.h" />
+    <ClInclude Include="game\entity\components\Button.h" />
+    <ClInclude Include="game\entity\components\Sprite.h" />
+    <ClInclude Include="game\entity\components\TextBlock.h" />
+    <ClInclude Include="game\entity\components\Transform.h" />
+    <ClInclude Include="game\entity\Entity.h" />
     <ClInclude Include="game\level\Level.h" />
     <ClInclude Include="game\time\TurnTimer.h" />
     <ClInclude Include="libraries\include\glad\glad.h" />
@@ -608,7 +613,9 @@
     <ClInclude Include="libraries\include\stb\stb_image.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="assets\data_levels\gameover_level.json" />
     <None Include="assets\data_levels\mainmenu_level.json" />
+    <None Include="assets\data_levels\pause_level.json" />
     <None Include="imgui.ini" />
     <None Include="libraries\include\glm\detail\func_common.inl" />
     <None Include="libraries\include\glm\detail\func_common_simd.inl" />

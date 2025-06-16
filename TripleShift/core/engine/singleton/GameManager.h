@@ -19,11 +19,15 @@ public:
 	void CreateMainWindow(float x, float y);
 	GLFWwindow* GetWindow();
 	glm::vec2& GetSizeWindow();
+	void SetIsExit(bool value);
+	bool GetIsExit();
+
 	GameState& GetGameState();
 
 private:
 	GLFWwindow* window;
 	glm::vec2* v2Size_window;
+	bool bIsExit;
 
 	std::unique_ptr<GameState> game_state;
 

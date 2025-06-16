@@ -8,7 +8,7 @@ class TurnTimer;
 class GameplayState : public state
 {
 public:
-	GameplayState() = default;
+	GameplayState();
 	~GameplayState() = default;
 
 private:

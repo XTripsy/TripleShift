@@ -1,6 +1,23 @@
 {
     "Object": {
 
+        "player": {
+            "id": [ 1 ],
+
+            "components": {
+                "transform": [ 10, 10 ],
+                "sprite": "player"
+            }
+        },
+
+        "background": {
+            "id": [ 2 ],
+
+            "components": {
+                "sprite": "backround"
+            }
+        }
+
     },
 
     "UI": {
@@ -33,5 +50,7 @@
                 "size": [ 150, 20 ]
             }
         }
+
     }
+
 }

@@ -6,7 +6,16 @@
 #include "GameManager.h"
 #include "InputManager.h"
 
+#include "Level.h"
+
 #include "PauseState.h"
+
+PauseState::PauseState()
+{
+	InputManager::GetInstance().BindKeyFunction(std::bind(&PauseState::UnPause, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::ePauseMenu);
+
+	level = new Level();
+}
 
 void PauseState::UnPause()
 {
@@ -17,13 +26,18 @@ void PauseState::UnPause()
 void PauseState::iEnter()
 {
 	std::cout << "Pausee" << std::endl;
-
-	InputManager::GetInstance().BindKeyFunction(std::bind(&PauseState::UnPause, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::ePauseMenu);
+	level->LoadLevel("pause_level.json");
 }
 
 void PauseState::iUpdateLogic()
 {
+	GameState& state = GameManager::GetInstance().GetGameState();
 
+	if (level->GetButtonIsClicked("resume"))
+		state.ChangeState(state.GetEnumState(ETrasition::ePrevious));
+
+	if (level->GetButtonIsClicked("main menu"))
+		state.ChangeState(EGameState::eMainMenu);
 }
 
 void PauseState::iUpdateRenderObject()
@@ -33,10 +47,7 @@ void PauseState::iUpdateRenderObject()
 
 void PauseState::iUpdateRenderUI()
 {
-	glm::vec2 size_window = GameManager::GetInstance().GetSizeWindow();
-	GameState& state = GameManager::GetInstance().GetGameState();
-
-	ImGui::SetNextWindowPos(ImVec2(size_window.x / 2 - 75, size_window.y / 2));
+	ImGui::SetNextWindowPos(ImVec2(GameManager::GetInstance().GetSizeWindow().x / 2 - 75, GameManager::GetInstance().GetSizeWindow().y / 2));
 	ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
 	ImGui::SetNextWindowBgAlpha(0.0f);
 	ImGui::Begin("##InvisibleWindow", nullptr,
@@ -45,13 +56,10 @@ void PauseState::iUpdateRenderUI()
 		ImGuiWindowFlags_AlwaysAutoResize |
 		ImGuiWindowFlags_NoScrollbar |
 		ImGuiWindowFlags_NoScrollWithMouse |
-		ImGuiWindowFlags_NoBackground);
+		ImGuiWindowFlags_NoBackground
+	);
 
-	if (ImGui::Button("Resume", ImVec2(150, 20)))
-		state.ChangeState(state.GetEnumState(ETrasition::ePrevious));
-
-	if (ImGui::Button("Main Menu", ImVec2(150, 20)))
-		state.ChangeState(EGameState::eMainMenu);
+	level->UpdateRenderUI();
 
 	ImGui::End();
 }

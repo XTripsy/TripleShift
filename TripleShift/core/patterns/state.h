@@ -1,6 +1,8 @@
 #ifndef STATE_H
 #define STATE_H
 
+class Level;
+
 class state
 {
 protected:
@@ -8,6 +10,9 @@ protected:
 
 public:
 	virtual ~state() = default;
+
+protected:
+	Level* level;
 
 public:
 	virtual void iEnter() = 0;

@@ -43,6 +43,7 @@ void Engine::INIT()
 
     glViewport(0, 0, game_manager->GetSizeWindow().x, game_manager->GetSizeWindow().y);
     glfwSetFramebufferSizeCallback(game_manager->GetWindow(), Engine::framebuffer_size_callback);
+    glfwSetKeyCallback(game_manager->GetWindow(), Engine::key_callback);
 
     time_manager->iInit();
     game_manager->iInit();
@@ -68,6 +69,9 @@ void Engine::UPDATE()
         game_manager->iUpdate();
         ui_manager->iUpdate();
         render_manager->iUpdate();
+
+        if (glfwWindowShouldClose(game_manager->GetWindow()) && !game_manager->GetIsExit())
+            glfwSetWindowShouldClose(game_manager->GetWindow(), GLFW_FALSE);
     }
 }
 
@@ -84,4 +88,13 @@ void Engine::SHUTDOWN()
 void Engine::framebuffer_size_callback(GLFWwindow* window, int width, int height)
 {
     glViewport(0, 0, width, height);
+}
+
+void Engine::key_callback(GLFWwindow* win, int key, int scancode, int action, int mods)
+{
+    if (key == GLFW_KEY_F4 && (mods & GLFW_MOD_ALT) && action == GLFW_PRESS) 
+    {
+        glfwSetWindowShouldClose(win, GLFW_FALSE);
+        return;
+    }
 }

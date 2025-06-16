@@ -8,6 +8,16 @@
 
 #include "GameplayState.h"
 
+GameplayState::GameplayState()
+{
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::InputPlayerOne, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::InputPlayerTwo, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
+
+	turn_timer = new TurnTimer();
+	turn_timer->SetDurationTimer(20.0f);
+	turn_timer->StartTimer();
+}
+
 void GameplayState::InputPlayerOne()
 {
 	std::cout << "-------------------------inputPlayerOne" << std::endl;
@@ -35,13 +45,6 @@ void GameplayState::Timer()
 void GameplayState::iEnter()
 {
 	std::cout << "ENTER GAMEPLAY" << std::endl;
-
-	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::InputPlayerOne, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
-	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::InputPlayerTwo, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
-
-	turn_timer = new TurnTimer();
-	turn_timer->SetDurationTimer(20.0f);
-	turn_timer->StartTimer();
 }
 
 void GameplayState::iUpdateLogic()

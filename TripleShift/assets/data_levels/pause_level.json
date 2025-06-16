@@ -1,0 +1,32 @@
+{
+    "Object": {
+
+    },
+
+    "UI": {
+
+        "textblock": {
+            "title": {
+                "label": "Pause",
+                "size": 2
+            }
+        },
+
+        "button": {
+            "play": {
+                "label": "resume",
+                "size": [ 150, 20 ]
+            },
+
+            "settings": {
+                "label": "settings",
+                "size": [ 150, 20 ]
+            },
+
+            "exit": {
+                "label": "main menu",
+                "size": [ 150, 20 ]
+            }
+        }
+    }
+}

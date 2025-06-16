@@ -1,7 +1,16 @@
 #include <fstream>
 #include <iostream>
 
+#include "Entity.h"
+#include <Transform.h>
+#include <Sprite.h>
+
 #include "Level.h"
+
+Level::Level()
+{
+    entity = new Entity();
+}
 
 void Level::LoadLevel(std::string level)
 {
@@ -17,8 +26,11 @@ void Level::LoadLevel(std::string level)
     {
         file >> data;
 
+        CreateEntity();
         CreateTextBlock();
         CreateButton();
+
+        std::cout << "LOAD JSON" << std::endl;
     }
     catch (const std::exception& e) 
     {
@@ -47,6 +59,35 @@ void Level::UpdateRenderUI()
         {
             btn.second.Draw();
         }
+    }
+}
+
+Entity* Level::GetEntity()
+{
+    return entity;
+}
+
+void Level::CreateEntity()
+{
+    json object = data["Object"];
+
+    for (auto& [name, obj] : object.items()) 
+    {
+        int id = obj["id"][0].get<int>();
+
+        for (auto& [comp_name, comp_val] : obj["components"].items()) 
+        {
+            if (comp_name == "transform") 
+                entity->AddComponent<Transform>(id, Transform{comp_val[0].get<float>(), comp_val[1].get<float>()});
+
+            else if (comp_name == "sprite")
+                entity->AddComponent<Sprite>(id, Sprite{comp_val});
+
+            else
+                std::cout << "Unknown component: " << comp_name << "\n";
+        }
+
+        std::cout << id << std::endl;
     }
 }
 
