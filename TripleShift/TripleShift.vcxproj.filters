@@ -108,6 +108,9 @@
     <ClCompile Include="game\level\Level.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="game\entity\systems\SpriteSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="libraries\include\glad\glad.h">
@@ -1364,6 +1367,24 @@
     <ClInclude Include="libraries\include\nlohmann\ordered_map.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="game\entity\components\Button.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="game\entity\components\Sprite.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="game\entity\components\TextBlock.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="game\entity\components\Transform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="game\entity\Entity.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="game\entity\systems\SpriteSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="libraries\include\glm\detail\func_common.inl">
@@ -1782,12 +1803,22 @@
     </None>
     <None Include="imgui.ini" />
     <None Include="assets\data_levels\mainmenu_level.json" />
+    <None Include="assets\data_levels\gameover_level.json" />
+    <None Include="assets\data_levels\pause_level.json" />
+    <None Include="core\graphics_pipeline\shaders\object.frag" />
+    <None Include="core\graphics_pipeline\shaders\object.vert" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="libraries\lib\glfw3.lib" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="assets\board\kayu v2.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\board\bomb box.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\board\box.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

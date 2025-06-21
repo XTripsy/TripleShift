@@ -8,6 +8,7 @@
 using json = nlohmann::json;
 
 class Entity;
+class SpriteSystem;
 
 class Level
 {
@@ -32,6 +33,7 @@ private:
     json data;
 
     Entity* entity;
+    SpriteSystem* sprite_system;
 
     std::unordered_map<std::string, TextBlock> mTextBlocks;
     std::unordered_map<std::string, Button> mButtons;

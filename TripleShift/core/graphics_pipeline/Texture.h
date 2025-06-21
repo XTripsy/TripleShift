@@ -9,9 +9,11 @@
 class Texture
 {
 public:
-	Texture(const char* image, const char* texType, GLenum slot, GLenum format, GLenum pixelType);
+	//Texture(const char* image, const char* texType, GLenum slot, GLenum format, GLenum pixelType);
+	Texture() = default;
 	~Texture() = default;
 	
+	void Activate(const char* image, const char* texType, GLenum slot, GLenum format, GLenum pixelType);
 	void TextureUnit(ShaderProgram& shader, const char* uniform, GLuint unit);
 	void Bind();
 	const char* GetType();

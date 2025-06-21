@@ -173,6 +173,7 @@
     <ClCompile Include="core\graphics_pipeline\Texture.cpp" />
     <ClCompile Include="core\graphics_pipeline\VAO.cpp" />
     <ClCompile Include="core\graphics_pipeline\VBO.cpp" />
+    <ClCompile Include="game\entity\systems\SpriteSystem.cpp" />
     <ClCompile Include="game\level\Level.cpp" />
     <ClCompile Include="game\time\TurnTimer.cpp" />
     <ClCompile Include="glad.c" />
@@ -215,6 +216,7 @@
     <ClInclude Include="game\entity\components\TextBlock.h" />
     <ClInclude Include="game\entity\components\Transform.h" />
     <ClInclude Include="game\entity\Entity.h" />
+    <ClInclude Include="game\entity\systems\SpriteSystem.h" />
     <ClInclude Include="game\level\Level.h" />
     <ClInclude Include="game\time\TurnTimer.h" />
     <ClInclude Include="libraries\include\glad\glad.h" />
@@ -616,6 +618,8 @@
     <None Include="assets\data_levels\gameover_level.json" />
     <None Include="assets\data_levels\mainmenu_level.json" />
     <None Include="assets\data_levels\pause_level.json" />
+    <None Include="core\graphics_pipeline\shaders\object.frag" />
+    <None Include="core\graphics_pipeline\shaders\object.vert" />
     <None Include="imgui.ini" />
     <None Include="libraries\include\glm\detail\func_common.inl" />
     <None Include="libraries\include\glm\detail\func_common_simd.inl" />
@@ -760,6 +764,8 @@
     <Library Include="libraries\lib\glfw3.lib" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="assets\board\bomb box.png" />
+    <Image Include="assets\board\box.png" />
     <Image Include="assets\board\kayu v2.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

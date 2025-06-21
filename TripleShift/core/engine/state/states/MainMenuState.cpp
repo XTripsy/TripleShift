@@ -26,7 +26,9 @@ void MainMenuState::InputTest()
 {
 	std::cout << "---------------------------------Input" << std::endl;
 	Transform* t = level->GetEntity()->GetComponent<Transform>(1);
-	std::cout << t->x << "|" << t->y << std::endl;
+	std::cout << t->position.x << "|" << t->position.y << std::endl;
+	std::cout << t->rotation << std::endl;
+	std::cout << t->scale.x << "|" << t->scale.y << std::endl;
 }
 
 void MainMenuState::iEnter()
@@ -50,6 +52,8 @@ void MainMenuState::iUpdateLogic()
 void MainMenuState::iUpdateRenderObject()
 {
 	glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+
+	level->UpdateRenderObject();
 }
 
 void MainMenuState::iUpdateRenderUI()

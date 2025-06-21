@@ -7,8 +7,10 @@
 class EBO
 {
 public:
-	EBO(std::vector<GLuint>& indices);
+	//EBO(std::vector<GLuint>& indices);
+	EBO() = default;
 
+	void Activate(std::vector<GLuint>& indices);
 	void Bind();
 	void Unbind();
 	void Delete();

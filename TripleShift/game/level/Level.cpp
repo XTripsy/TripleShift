@@ -1,15 +1,20 @@
 #include <fstream>
 #include <iostream>
+#include <string>
 
 #include "Entity.h"
 #include <Transform.h>
 #include <Sprite.h>
 
 #include "Level.h"
+#include "SpriteSystem.h"
 
 Level::Level()
 {
     entity = new Entity();
+    sprite_system = new SpriteSystem();
+
+    sprite_system->entity = entity;
 }
 
 void Level::LoadLevel(std::string level)
@@ -36,11 +41,13 @@ void Level::LoadLevel(std::string level)
     {
         std::cerr << "JSON error: " << e.what() << std::endl;
     }
+
+    sprite_system->SpriteBegin();
 }
 
 void Level::UpdateRenderObject()
 {
-
+    sprite_system->SpriteUpdate();
 }
 
 void Level::UpdateRenderUI()
@@ -73,21 +80,54 @@ void Level::CreateEntity()
 
     for (auto& [name, obj] : object.items()) 
     {
-        int id = obj["id"][0].get<int>();
+        int id = obj["id"].get<int>();
 
         for (auto& [comp_name, comp_val] : obj["components"].items()) 
         {
-            if (comp_name == "transform") 
-                entity->AddComponent<Transform>(id, Transform{comp_val[0].get<float>(), comp_val[1].get<float>()});
+            if (comp_name == "transform")
+            {
+                Transform temp;
+                temp.position = glm::vec3
+                                (
+                                    comp_val["position"][0].get<float>(), 
+                                    comp_val["position"][1].get<float>(), 
+                                    comp_val["position"][2].get<float>()
+                                );
+
+                temp.rotation = comp_val["rotation"][0].get<float>();
+                
+                temp.scale = glm::vec3
+                            (
+                                comp_val["scale"][0].get<float>(),
+                                comp_val["scale"][1].get<float>(),
+                                comp_val["scale"][2].get<float>()
+                            );
+
+                entity->AddComponent<Transform>(id, temp);
+            }
 
             else if (comp_name == "sprite")
-                entity->AddComponent<Sprite>(id, Sprite{comp_val});
+            {
+                Sprite temp;
+                temp.location_fragment = obj["shaders"]["fragment"].get<std::string>();
+                temp.location_vertex = obj["shaders"]["vertex"].get<std::string>();
+                temp.transform = entity->GetComponent<Transform>(id);
+
+                std::cout << temp.location_fragment << std::endl;
+                std::cout << temp.location_vertex << std::endl;
+
+                for (auto& val : comp_val)
+                {
+                    if (comp_val.is_string())
+                        temp.location_textures.push_back(val.get<std::string>());
+                }
+
+                entity->AddComponent<Sprite>(id, temp);
+            }
 
             else
                 std::cout << "Unknown component: " << comp_name << "\n";
         }
-
-        std::cout << id << std::endl;
     }
 }
 

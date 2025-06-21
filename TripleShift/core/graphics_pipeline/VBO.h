@@ -7,7 +7,7 @@
 
 struct Vertex
 {
-	glm::vec3 position;
+	glm::vec2 position;
 	//glm::vec3 normal;
 	glm::vec3 color;
 	glm::vec2 texUV;
@@ -16,8 +16,10 @@ struct Vertex
 class VBO
 {
 public:
-	VBO(std::vector<Vertex>& vertices);
-
+	//VBO(std::vector<Vertex>& vertices);
+	VBO() = default;
+	
+	void Activate(std::vector<Vertex>& vertices);
 	void Bind();
 	void Unbind();
 	void Delete();

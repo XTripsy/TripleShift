@@ -2,19 +2,33 @@
     "Object": {
 
         "player": {
-            "id": [ 1 ],
+            "id": 1,
+
+            "shaders": {
+                "fragment": "core/graphics_pipeline/shaders/object.frag",
+                "vertex": "core/graphics_pipeline/shaders/object.vert"
+            },
 
             "components": {
-                "transform": [ 10, 10 ],
-                "sprite": "player"
+                "transform": {
+                    "position": [ 15, 5, 0],
+                    "rotation": [ 20 ],
+                    "scale": [ 1, 1, 0]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
             }
         },
 
         "background": {
-            "id": [ 2 ],
+            "id": 2,
 
             "components": {
-                "sprite": "backround"
+                "transform": {
+                    "position": [ 0, 0, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 1, 1, 0 ]
+                }
             }
         }
 
