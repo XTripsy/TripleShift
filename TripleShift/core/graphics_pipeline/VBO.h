@@ -16,7 +16,6 @@ struct Vertex
 class VBO
 {
 public:
-	//VBO(std::vector<Vertex>& vertices);
 	VBO() = default;
 	
 	void Activate(std::vector<Vertex>& vertices);

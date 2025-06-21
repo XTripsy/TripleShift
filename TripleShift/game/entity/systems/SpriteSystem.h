@@ -16,7 +16,7 @@ public:
 	void SpriteUpdate();
 
 public:
-	ShaderProgram* shader_program;
+	ShaderProgram* shader_program = new ShaderProgram();
 	Entity* entity;
 };
 

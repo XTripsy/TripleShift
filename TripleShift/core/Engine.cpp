@@ -2,6 +2,9 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <glm/glm.hpp>
+#include <imgui/imgui.h>
+#include <imgui/imgui_impl_opengl3.h>
+#include <imgui/imgui_impl_glfw.h>
 
 #include "TimeManager.h"
 #include "GameManager.h"
@@ -62,13 +65,15 @@ void Engine::UPDATE()
 
     while (!glfwWindowShouldClose(game_manager->GetWindow()))
     {
-        glClear(GL_COLOR_BUFFER_BIT);
-
         time_manager->iUpdate();
         input_manager->iUpdate();
         game_manager->iUpdate();
-        ui_manager->iUpdate();
+
         render_manager->iUpdate();
+        ui_manager->iUpdate();
+
+        glfwPollEvents();
+        glfwSwapBuffers(game_manager->GetWindow());
 
         if (glfwWindowShouldClose(game_manager->GetWindow()) && !game_manager->GetIsExit())
             glfwSetWindowShouldClose(game_manager->GetWindow(), GLFW_FALSE);

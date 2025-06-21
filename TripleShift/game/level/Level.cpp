@@ -32,6 +32,7 @@ void Level::LoadLevel(std::string level)
         file >> data;
 
         CreateEntity();
+        ParseEntity();
         CreateTextBlock();
         CreateButton();
 
@@ -74,6 +75,11 @@ Entity* Level::GetEntity()
     return entity;
 }
 
+bool Level::GetButtonIsClicked(std::string button)
+{
+    return mButtons[button].bIsClicked;
+}
+
 void Level::CreateEntity()
 {
     json object = data["Object"];
@@ -111,15 +117,10 @@ void Level::CreateEntity()
                 Sprite temp;
                 temp.location_fragment = obj["shaders"]["fragment"].get<std::string>();
                 temp.location_vertex = obj["shaders"]["vertex"].get<std::string>();
-                temp.transform = entity->GetComponent<Transform>(id);
-
-                std::cout << temp.location_fragment << std::endl;
-                std::cout << temp.location_vertex << std::endl;
 
                 for (auto& val : comp_val)
                 {
-                    if (comp_val.is_string())
-                        temp.location_textures.push_back(val.get<std::string>());
+                    temp.location_textures.push_back(val.get<std::string>());
                 }
 
                 entity->AddComponent<Sprite>(id, temp);
@@ -131,9 +132,19 @@ void Level::CreateEntity()
     }
 }
 
-bool Level::GetButtonIsClicked(std::string button)
+void Level::ParseEntity()
 {
-    return mButtons[button].bIsClicked;
+    json object = data["Object"];
+
+    for (auto& [name, obj] : object.items())
+    {
+        int id = obj["id"].get<int>();
+
+        Sprite* sprite = entity->GetComponent<Sprite>(id);
+        if (sprite)
+            sprite->transform = entity->GetComponent<Transform>(id);
+
+    }
 }
 
 void Level::CreateTextBlock()

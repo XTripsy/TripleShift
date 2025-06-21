@@ -22,10 +22,11 @@ public:
 	void UpdateRenderUI();
 
     Entity* GetEntity();
-    void CreateEntity();
     bool GetButtonIsClicked(std::string button);
 
 private:
+    void CreateEntity();
+    void ParseEntity();
     void CreateTextBlock();
     void CreateButton();
 

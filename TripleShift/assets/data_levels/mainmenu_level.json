@@ -5,14 +5,14 @@
             "id": 1,
 
             "shaders": {
-                "fragment": "core/graphics_pipeline/shaders/object.frag",
-                "vertex": "core/graphics_pipeline/shaders/object.vert"
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
             },
 
             "components": {
                 "transform": {
-                    "position": [ 15, 5, 0],
-                    "rotation": [ 20 ],
+                    "position": [ 0, 0, 0],
+                    "rotation": [ 0 ],
                     "scale": [ 1, 1, 0]
                 },
 

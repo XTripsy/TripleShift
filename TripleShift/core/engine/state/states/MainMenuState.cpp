@@ -51,8 +51,6 @@ void MainMenuState::iUpdateLogic()
 
 void MainMenuState::iUpdateRenderObject()
 {
-	glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
-
 	level->UpdateRenderObject();
 }
 

@@ -9,7 +9,6 @@
 class Texture
 {
 public:
-	//Texture(const char* image, const char* texType, GLenum slot, GLenum format, GLenum pixelType);
 	Texture() = default;
 	~Texture() = default;
 	
