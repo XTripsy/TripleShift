@@ -767,6 +767,10 @@
     <Image Include="assets\board\bomb box.png" />
     <Image Include="assets\board\box.png" />
     <Image Include="assets\board\kayu v2.png" />
+    <Image Include="assets\obstacles\books.png" />
+    <Image Include="assets\player\Gaco O.png" />
+    <Image Include="assets\player\Gaco X.png" />
+    <Image Include="assets\VFX\explosion.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

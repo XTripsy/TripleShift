@@ -2,6 +2,9 @@
 #define SPRITE_H
 #define GLM_ENABLE_EXPERIMENTAL
 
+#include <iostream>
+#include <vector>
+
 #include "Transform.h"
 #include "VAO.h"
 #include "VBO.h"
@@ -10,14 +13,12 @@
 
 #include <glm/glm.hpp>
 #include <glm/gtx/string_cast.hpp>
-#include <iostream>
 
 struct Sprite
 {
 public:
 	Transform* transform;
 	std::vector<std::string> location_textures;
-	const char* location_texture = "assets/board/box.png";
 	std::string location_fragment;
 	std::string location_vertex;
 
@@ -56,7 +57,7 @@ public:
 		vao->LinkAttrib(*vbo, 1, 3, GL_FLOAT, sizeof(Vertex), (void*)(3 * sizeof(float)));
 		vao->LinkAttrib(*vbo, 2, 2, GL_FLOAT, sizeof(Vertex), (void*)(6 * sizeof(float)));
 
-		texture->Activate(location_texture, "diffuse", 0, GL_RGBA, GL_UNSIGNED_BYTE);
+		texture->Activate(location_textures[0].c_str(), "diffuse", 0, GL_RGBA, GL_UNSIGNED_BYTE);
 
 		vao->Unbind();
 		vbo->Unbind();
@@ -73,12 +74,13 @@ public:
 		std::string num;
 		std::string type = texture->GetType();
 
-		if (type == "diffuse")
+		/*if (type == "diffuse")
 			num = std::to_string(numDiffuse++);
 		else if (type == "specular")
-			num = std::to_string(numSpecular++);
+			num = std::to_string(numSpecular++);*/
 
-		texture->TextureUnit(*shader_program, (type + num).c_str(), 0);
+		//texture->TextureUnit(*shader_program, (type + num).c_str(), 0);
+		texture->TextureUnit(*shader_program, "diffuse0", 0);
 		texture->Bind();
 
 		shader_program->SetMatrix4Uniform("cameraMatrix", glm::mat4(1.0f));

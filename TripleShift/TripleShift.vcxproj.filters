@@ -1821,5 +1821,17 @@
     <Image Include="assets\board\box.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="assets\obstacles\books.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\player\Gaco O.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\player\Gaco X.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\VFX\explosion.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>
