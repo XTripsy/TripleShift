@@ -152,7 +152,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ -0.15, 0.09, 0 ],
+                    "position": [ -0.15, 0.14, 0 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
