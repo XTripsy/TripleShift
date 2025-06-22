@@ -1,6 +1,6 @@
 #ifndef SPRITE_H
 #define SPRITE_H
-#define GLM_ENABLE_EXPERIMENTAL
+//#define GLM_ENABLE_EXPERIMENTAL
 
 #include <iostream>
 #include <vector>
@@ -11,8 +11,8 @@
 #include "EBO.h"
 #include "Texture.h"
 
-#include <glm/glm.hpp>
-#include <glm/gtx/string_cast.hpp>
+//#include <glm/glm.hpp>
+//#include <glm/gtx/string_cast.hpp>
 
 struct Sprite
 {
@@ -83,7 +83,14 @@ public:
 		texture->TextureUnit(*shader_program, "diffuse0", 0);
 		texture->Bind();
 
-		shader_program->SetMatrix4Uniform("cameraMatrix", glm::mat4(1.0f));
+		/*glm::mat4 view = glm::mat4(1.0f);
+		glm::mat4 projection = glm::mat4(1.0f);
+
+		view = glm::translate(view, glm::vec3(0, 0, -5));
+		projection = glm::perspective(glm::radians(45.0f), (float)(600 / 600), .01f, 1000.0f);
+		shader_program->SetMatrix4Uniform("cameraMatrix", view * projection);*/
+
+		//shader_program->SetMatrix4Uniform("cameraMatrix", glm::mat4(1.0f));
 		shader_program->SetMatrix4Uniform("modelMatrix", transform->matrix_model);
 
 		glDisable(GL_CULL_FACE);

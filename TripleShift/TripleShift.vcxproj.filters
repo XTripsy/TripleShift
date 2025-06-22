@@ -1807,6 +1807,7 @@
     <None Include="assets\data_levels\pause_level.json" />
     <None Include="core\graphics_pipeline\shaders\object.frag" />
     <None Include="core\graphics_pipeline\shaders\object.vert" />
+    <None Include="assets\data_levels\gameplay_level.json" />
   </ItemGroup>
   <ItemGroup>
     <Library Include="libraries\lib\glfw3.lib" />

@@ -22,10 +22,13 @@ void RenderManager::iUpdate()
 	glViewport(0, 0, GameManager::GetInstance().GetSizeWindow().x, GameManager::GetInstance().GetSizeWindow().y);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
+	/*glEnable(GL_DEPTH_TEST);
+	glDepthMask(GL_FALSE);*/
+
 	GameManager::GetInstance().GetGameState().UpdateRenderObject();
 
-	glDisable(GL_DEPTH_TEST);
-	glEnable(GL_DEPTH_TEST);
+	//glDisable(GL_DEPTH_TEST);
+	//glDepthMask(GL_TRUE);
 }
 
 void RenderManager::iShutdown()

@@ -16,7 +16,7 @@
                     "scale": [ 1, 1, 0]
                 },
 
-                "sprite": [ "assets/board/kayu v2.png" ]
+                "sprite": [ "assets/obstacles/books.png" ]
             }
         },
 

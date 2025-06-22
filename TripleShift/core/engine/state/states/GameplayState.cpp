@@ -4,6 +4,7 @@
 #include "GameManager.h"
 #include "InputManager.h"
 
+#include "Level.h"
 #include "TurnTimer.h"
 
 #include "GameplayState.h"
@@ -12,6 +13,8 @@ GameplayState::GameplayState()
 {
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::InputPlayerOne, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::InputPlayerTwo, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
+
+	level = new Level();
 
 	turn_timer = new TurnTimer();
 	turn_timer->SetDurationTimer(20.0f);
@@ -45,6 +48,7 @@ void GameplayState::Timer()
 void GameplayState::iEnter()
 {
 	std::cout << "ENTER GAMEPLAY" << std::endl;
+	level->LoadLevel("gameplay_level.json");
 }
 
 void GameplayState::iUpdateLogic()
@@ -54,13 +58,15 @@ void GameplayState::iUpdateLogic()
 
 void GameplayState::iUpdateRenderObject()
 {
+	level->UpdateRenderObject();
+
 	switch (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent))
 	{
 	case EGameState::eGameplayPlayerOne:
-		glClearColor(0.5f, 0.2f, 0.5f, 1.0f);
+
 		break;
 	case EGameState::eGameplayPlayerTwo:
-		glClearColor(0.2f, 0.5f, 0.2f, 1.0f);
+
 		break;
 	default:
 		break;

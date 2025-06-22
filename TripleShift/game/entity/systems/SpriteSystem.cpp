@@ -1,4 +1,9 @@
+#define GLM_ENABLE_EXPERIMENTAL
+
 #include "Entity.h"
+#include <iostream>
+#include <glm/glm.hpp>
+#include <glm/gtx/dual_quaternion.hpp>
 
 #include "SpriteSystem.h"
 
@@ -16,6 +21,14 @@ void SpriteSystem::SpriteBegin()
 
 void SpriteSystem::SpriteUpdate()
 {
+	glm::mat4 view = glm::mat4(1.0f);
+	glm::mat4 projection = glm::mat4(1.0f);
+
+	view = glm::translate(view, glm::vec3(0, 0, -2));
+	projection = glm::perspective(glm::radians(45.0f), (float)(600 / 600), .01f, 1000.0f);
+
+	shader_program->SetMatrix4Uniform("cameraMatrix", projection * view);
+
 	auto& sprite_map = entity->GetComponentMap<Sprite>();
 	for (auto& sprite : sprite_map)
 	{

@@ -1,0 +1,177 @@
+{
+    "Object": {
+
+        "board1": {
+            "id": 1,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, -0.18, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "board2": {
+            "id": 2,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.15, -0.09, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "board3": {
+            "id": 3,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.3, 0, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "board4": {
+            "id": 4,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ -0.15, -0.09, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "board5": {
+            "id": 5,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, 0, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "board6": {
+            "id": 6,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.15, 0.09, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "board7": {
+            "id": 7,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ -0.3, 0, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "board8": {
+            "id": 8,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ -0.15, 0.09, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "board9": {
+            "id": 9,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, 0.18, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.3, 0 ]
+                },
+
+                "sprite": [ "assets/board/box.png" ]
+            }
+        }
+
+    }
+
+}

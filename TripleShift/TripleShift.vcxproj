@@ -616,6 +616,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="assets\data_levels\gameover_level.json" />
+    <None Include="assets\data_levels\gameplay_level.json" />
     <None Include="assets\data_levels\mainmenu_level.json" />
     <None Include="assets\data_levels\pause_level.json" />
     <None Include="core\graphics_pipeline\shaders\object.frag" />
