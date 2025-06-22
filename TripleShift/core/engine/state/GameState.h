@@ -38,7 +38,7 @@ public:
 	EGameState GetEnumState(ETrasition trasition);
 
 private:
-	std::map<EGameState, std::unique_ptr<state>> mStates;
+	std::map<EGameState, std::shared_ptr<state>> states;
 	state* current_state;
 	EGameState eCurrent_enum, ePrevious_enum, eNext_enum;
 };

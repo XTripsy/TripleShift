@@ -9,13 +9,13 @@
 
 void GameState::Init()
 {
-	mStates[EGameState::eMainMenu] = std::make_unique<MainMenuState>();
-	mStates[EGameState::eGameplayPlayerOne] = std::make_unique<GameplayState>();
-	mStates[EGameState::eGameplayPlayerTwo] = std::make_unique<GameplayState>();
-	mStates[EGameState::ePauseMenu] = std::make_unique<PauseState>();
-	mStates[EGameState::eGameOver] = std::make_unique<GameOverState>();
+	states[EGameState::eMainMenu] = std::make_shared<MainMenuState>();
+	states[EGameState::eGameplayPlayerOne] = std::make_shared<GameplayState>();
+	states[EGameState::eGameplayPlayerTwo] = states[EGameState::eGameplayPlayerOne];
+	states[EGameState::ePauseMenu] = std::make_unique<PauseState>();
+	states[EGameState::eGameOver] = std::make_unique<GameOverState>();
 
-	current_state = mStates[EGameState::eMainMenu].get();
+	current_state = states[EGameState::eMainMenu].get();
 	current_state->iEnter();
 }
 
@@ -39,7 +39,7 @@ void GameState::ChangeState(EGameState state)
 	ePrevious_enum = eCurrent_enum;
 	eNext_enum = state;
 	current_state->iExit();
-	current_state = mStates[state].get();
+	current_state = states[state].get();
 	eCurrent_enum = state;
 	current_state->iEnter();
 	eNext_enum = EGameState::eNone;

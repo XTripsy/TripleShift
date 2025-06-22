@@ -3,6 +3,7 @@
 
         "player": {
             "id": 1,
+            "layer": 0,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -22,6 +23,7 @@
 
         "background": {
             "id": 2,
+            "layer": 0,
 
             "components": {
                 "transform": {

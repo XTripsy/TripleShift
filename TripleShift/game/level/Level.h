@@ -7,6 +7,7 @@
 
 using json = nlohmann::json;
 
+class ShaderProgram;
 class Entity;
 class SpriteSystem;
 
@@ -32,6 +33,8 @@ private:
 
 private:
     json data;
+
+    ShaderProgram* shader_program;
 
     Entity* entity;
     SpriteSystem* sprite_system;

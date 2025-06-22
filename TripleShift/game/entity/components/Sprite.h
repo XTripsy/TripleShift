@@ -1,6 +1,5 @@
 #ifndef SPRITE_H
 #define SPRITE_H
-//#define GLM_ENABLE_EXPERIMENTAL
 
 #include <iostream>
 #include <vector>
@@ -11,17 +10,9 @@
 #include "EBO.h"
 #include "Texture.h"
 
-//#include <glm/glm.hpp>
-//#include <glm/gtx/string_cast.hpp>
-
 struct Sprite
 {
-public:
-	Transform* transform;
-	std::vector<std::string> location_textures;
-	std::string location_fragment;
-	std::string location_vertex;
-
+private:
 	std::vector<Vertex> vertices = 
 	{
 		Vertex{glm::vec3(-0.5f, -0.5f, 0.0f), glm::vec3(1.0f, 1.0f, 1.0f), glm::vec2(0.0f, 0.0f)},
@@ -36,13 +27,21 @@ public:
 		1, 2, 3
 	};
 
-	Texture* texture = new Texture();
-	ShaderProgram* shader_program;
-
 public:
+	int layer = 0;
+
+	Transform* transform;
+	std::vector<std::string> location_textures;
+	std::string location_fragment;
+	std::string location_vertex;
+
 	VAO* vao = new VAO();
 	VBO* vbo = new VBO();
 	EBO* ebo = new EBO();
+
+	Texture* texture = new Texture();
+	ShaderProgram* shader_program;
+
 
 public:
 	void Init()
@@ -83,14 +82,6 @@ public:
 		texture->TextureUnit(*shader_program, "diffuse0", 0);
 		texture->Bind();
 
-		/*glm::mat4 view = glm::mat4(1.0f);
-		glm::mat4 projection = glm::mat4(1.0f);
-
-		view = glm::translate(view, glm::vec3(0, 0, -5));
-		projection = glm::perspective(glm::radians(45.0f), (float)(600 / 600), .01f, 1000.0f);
-		shader_program->SetMatrix4Uniform("cameraMatrix", view * projection);*/
-
-		//shader_program->SetMatrix4Uniform("cameraMatrix", glm::mat4(1.0f));
 		shader_program->SetMatrix4Uniform("modelMatrix", transform->matrix_model);
 
 		glDisable(GL_CULL_FACE);

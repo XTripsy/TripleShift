@@ -1,7 +1,9 @@
 #define GLM_ENABLE_EXPERIMENTAL
 
-#include "Entity.h"
 #include <iostream>
+#include <algorithm>
+
+#include "Entity.h"
 #include <glm/glm.hpp>
 #include <glm/gtx/dual_quaternion.hpp>
 
@@ -34,7 +36,25 @@ void SpriteSystem::SpriteUpdate()
 	{
 		void* raw = sprite.second;
 		Sprite* ptr = static_cast<Sprite*>(raw);
+		sprites.push_back(ptr);
+	}
+
+	RenderQueue();
+}
+
+void SpriteSystem::RenderQueue()
+{
+	std::sort(sprites.begin(), sprites.end(), [](Sprite* a, Sprite* b)
+		{
+			return a->layer < b->layer;
+		}
+	);
+
+	for (auto& ptr : sprites)
+	{
 		ptr->transform->Update();
 		ptr->Update();
 	}
+
+	sprites.clear();
 }

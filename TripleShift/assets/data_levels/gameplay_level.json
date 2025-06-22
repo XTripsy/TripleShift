@@ -3,6 +3,7 @@
 
         "board1": {
             "id": 1,
+            "layer": 2,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -20,8 +21,9 @@
             }
         },
 
-        "board2": {
-            "id": 2,
+        "board3": {
+            "id": 3,
+            "layer": 6,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -39,8 +41,9 @@
             }
         },
 
-        "board3": {
-            "id": 3,
+        "board6": {
+            "id": 6,
+            "layer": 12,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -58,8 +61,9 @@
             }
         },
 
-        "board4": {
-            "id": 4,
+        "board2": {
+            "id": 2,
+            "layer": 4,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -79,6 +83,7 @@
 
         "board5": {
             "id": 5,
+            "layer": 9,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -96,8 +101,9 @@
             }
         },
 
-        "board6": {
-            "id": 6,
+        "board8": {
+            "id": 8,
+            "layer": 14,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -115,8 +121,9 @@
             }
         },
 
-        "board7": {
-            "id": 7,
+        "board4": {
+            "id": 4,
+            "layer": 8,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -134,8 +141,9 @@
             }
         },
 
-        "board8": {
-            "id": 8,
+        "board7": {
+            "id": 7,
+            "layer": 14,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -155,6 +163,7 @@
 
         "board9": {
             "id": 9,
+            "layer": 17,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -169,6 +178,66 @@
                 },
 
                 "sprite": [ "assets/board/box.png" ]
+            }
+        },
+
+        "gaco1": {
+            "id": 15,
+            "layer": 16,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, 0.25, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.1, 0.1, 0 ]
+                },
+
+                "sprite": [ "assets/player/Gaco O.png" ]
+            }
+        },
+
+        "gaco2": {
+            "id": 16,
+            "layer": 8,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, 0.07, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.1, 0.1, 0 ]
+                },
+
+                "sprite": [ "assets/player/Gaco X.png" ]
+            }
+        },
+
+        "gaco3": {
+            "id": 17,
+            "layer": 12,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.15, 0.15, 0 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.1, 0.1, 0 ]
+                },
+
+                "sprite": [ "assets/player/Gaco O.png" ]
             }
         }
 

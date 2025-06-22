@@ -6,7 +6,7 @@ void GameManager::CreateMainWindow(float x, float y)
 	v2Size_window = new glm::vec2(x, y);
 	glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
 	window = glfwCreateWindow(v2Size_window->x, v2Size_window->y, "TripleShift", NULL, NULL);
-	glfwSetWindowPos(window, 1000, 100);
+	glfwSetWindowPos(window, 600, 100);
 }
 
 GLFWwindow* GameManager::GetWindow()

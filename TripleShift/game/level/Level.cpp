@@ -6,15 +6,20 @@
 #include <Transform.h>
 #include <Sprite.h>
 
-#include "Level.h"
+#include "ShaderProgram.h"
 #include "SpriteSystem.h"
+
+#include "Level.h"
 
 Level::Level()
 {
+    shader_program = new ShaderProgram();
+
     entity = new Entity();
     sprite_system = new SpriteSystem();
 
     sprite_system->entity = entity;
+    sprite_system->shader_program = shader_program;
 }
 
 void Level::LoadLevel(std::string level)
@@ -87,6 +92,7 @@ void Level::CreateEntity()
     for (auto& [name, obj] : object.items()) 
     {
         int id = obj["id"].get<int>();
+        int layer = obj["layer"].get<int>();
 
         for (auto& [comp_name, comp_val] : obj["components"].items()) 
         {
@@ -115,6 +121,7 @@ void Level::CreateEntity()
             else if (comp_name == "sprite")
             {
                 Sprite temp;
+                temp.layer = layer;
                 temp.location_fragment = obj["shaders"]["fragment"].get<std::string>();
                 temp.location_vertex = obj["shaders"]["vertex"].get<std::string>();
 

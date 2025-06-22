@@ -15,9 +15,14 @@ public:
 	void SpriteBegin();
 	void SpriteUpdate();
 
+private:
+	void RenderQueue();
+
 public:
-	ShaderProgram* shader_program = new ShaderProgram();
+	ShaderProgram* shader_program;
 	Entity* entity;
+
+	std::vector<Sprite*> sprites;
 };
 
 #endif

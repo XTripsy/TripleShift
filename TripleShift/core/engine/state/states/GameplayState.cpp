@@ -17,7 +17,7 @@ GameplayState::GameplayState()
 	level = new Level();
 
 	turn_timer = new TurnTimer();
-	turn_timer->SetDurationTimer(20.0f);
+	turn_timer->SetDurationTimer(5.0f);
 	turn_timer->StartTimer();
 }
 
@@ -47,8 +47,16 @@ void GameplayState::Timer()
 
 void GameplayState::iEnter()
 {
-	std::cout << "ENTER GAMEPLAY" << std::endl;
-	level->LoadLevel("gameplay_level.json");
+	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious) != EGameState::eGameplayPlayerOne &&
+		GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious) != EGameState::eGameplayPlayerTwo)
+		level->LoadLevel("gameplay_level.json");
+
+	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne)
+		std::cout << "-----------------------inputPlayerOne--" << std::endl;
+
+	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerTwo)
+		std::cout << "--inputPlayerTwo-----------------------" << std::endl;
+
 }
 
 void GameplayState::iUpdateLogic()
@@ -63,10 +71,10 @@ void GameplayState::iUpdateRenderObject()
 	switch (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent))
 	{
 	case EGameState::eGameplayPlayerOne:
-
+		//glfwSetWindowPos(GameManager::GetInstance().GetWindow(), 1000, 100);
 		break;
 	case EGameState::eGameplayPlayerTwo:
-
+		//glfwSetWindowPos(GameManager::GetInstance().GetWindow(), 100, 100);
 		break;
 	default:
 		break;
