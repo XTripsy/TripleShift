@@ -6,6 +6,7 @@
 
 #include "Level.h"
 #include "TurnTimer.h"
+#include "PlayerController.h"
 
 #include "Entity.h"
 #include "Transform.h"
@@ -19,12 +20,16 @@ GameplayState::GameplayState()
 
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Up, this), GLFW_KEY_W, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Down, this), GLFW_KEY_S, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Left, this), GLFW_KEY_A, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Right, this), GLFW_KEY_D, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 
 	level = new Level();
 
 	turn_timer = new TurnTimer();
 	turn_timer->SetDurationTimer(155.0f);
 	turn_timer->StartTimer();
+
+	player_controller = new PlayerController(level->GetEntity());
 }
 
 void GameplayState::InputPlayerOne()
@@ -53,12 +58,22 @@ void GameplayState::Timer()
 
 void GameplayState::Up()
 {
-	level->GetEntity()->GetComponent<Transform>(20)->position.y += .1;
+	player_controller->ChangePosition(0, 1);
 }
 
 void GameplayState::Down()
 {
-	level->GetEntity()->GetComponent<Transform>(20)->position.y -= .1;
+	player_controller->ChangePosition(0, -1);
+}
+
+void GameplayState::Left()
+{
+	player_controller->ChangePosition(1, 0);
+}
+
+void GameplayState::Right()
+{
+	player_controller->ChangePosition(-1, 0);
 }
 
 void GameplayState::iEnter()

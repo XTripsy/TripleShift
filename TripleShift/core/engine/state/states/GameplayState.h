@@ -3,6 +3,7 @@
 
 #include "state.h"
 
+class PlayerController;
 class TurnTimer;
 
 class GameplayState : public state
@@ -17,8 +18,11 @@ private:
 	void Timer();
 	void Up();
 	void Down();
+	void Left();
+	void Right();
 
 private:
+	PlayerController* player_controller;
 	TurnTimer* turn_timer;
 
 public:

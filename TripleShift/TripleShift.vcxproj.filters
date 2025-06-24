@@ -111,6 +111,9 @@
     <ClCompile Include="game\entity\systems\SpriteSystem.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="game\logic\PlayerController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="libraries\include\glad\glad.h">
@@ -1385,6 +1388,9 @@
     <ClInclude Include="game\entity\systems\SpriteSystem.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="game\logic\PlayerController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="libraries\include\glm\detail\func_common.inl">
@@ -1834,7 +1840,7 @@
     <Image Include="assets\VFX\explosion.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\board\select_boxt.png">
+    <Image Include="assets\board\select_box.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>
