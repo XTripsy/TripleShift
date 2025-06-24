@@ -18,7 +18,7 @@ class VBO
 public:
 	VBO() = default;
 	
-	void Activate(std::vector<Vertex>& vertices);
+	void Activate(const std::vector<Vertex>& vertices);
 	void Bind();
 	void Unbind();
 	void Delete();

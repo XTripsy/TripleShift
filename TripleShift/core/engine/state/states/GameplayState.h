@@ -15,6 +15,8 @@ private:
 	void InputPlayerOne();
 	void InputPlayerTwo();
 	void Timer();
+	void Up();
+	void Down();
 
 private:
 	TurnTimer* turn_timer;

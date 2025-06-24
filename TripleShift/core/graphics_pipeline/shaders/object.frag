@@ -14,6 +14,6 @@ void main()
     if (texColor.a < 0.1)
         discard;
 
-   //FragColor = vec4(color, 1.0f) * texture(tex0, texCoord);
    FragColor = vec4(color, 1.0f) * texColor;
+   //FragColor = vec4(color, 1.0f) * texture(tex0, texCoord);
 }

@@ -1,6 +1,6 @@
 #include"EBO.h"
 
-void EBO::Activate(std::vector<GLuint>& indices)
+void EBO::Activate(const std::vector<GLuint>& indices)
 {
 	glGenBuffers(1, &ID);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, ID);

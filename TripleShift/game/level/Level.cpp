@@ -124,8 +124,15 @@ void Level::CreateEntity()
                 temp.layer = layer;
                 temp.location_fragment = obj["shaders"]["fragment"].get<std::string>();
                 temp.location_vertex = obj["shaders"]["vertex"].get<std::string>();
+                temp.ChangeColor(glm::vec3
+                                    (
+                                        comp_val["color"][0].get<float>(),
+                                        comp_val["color"][1].get<float>(),
+                                        comp_val["color"][2].get<float>()
+                                    )
+                                );
 
-                for (auto& val : comp_val)
+                for (auto& val : comp_val["image"])
                 {
                     temp.location_textures.push_back(val.get<std::string>());
                 }

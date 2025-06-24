@@ -44,6 +44,14 @@ public:
 
 
 public:
+	void ChangeColor(const glm::vec3& new_color)
+	{
+		for (auto& vert : vertices)
+		{
+			vert.color = new_color;
+		}
+	}
+
 	void Init()
 	{
 		shader_program->Load(location_vertex.c_str(), location_fragment.c_str());

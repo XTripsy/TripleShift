@@ -1,6 +1,6 @@
 #include"VBO.h"
 
-void VBO::Activate(std::vector<Vertex>& vertices)
+void VBO::Activate(const std::vector<Vertex>& vertices)
 {
 	glGenBuffers(1, &ID);
 	glBindBuffer(GL_ARRAY_BUFFER, ID);
