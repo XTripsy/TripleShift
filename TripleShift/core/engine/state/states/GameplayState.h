@@ -20,6 +20,7 @@ private:
 	void Down();
 	void Left();
 	void Right();
+	void SelectGaco();
 
 private:
 	PlayerController* player_controller;

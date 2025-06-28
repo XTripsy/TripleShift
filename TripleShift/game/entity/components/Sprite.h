@@ -50,6 +50,19 @@ public:
 		{
 			vert.color = new_color;
 		}
+
+		vao->Bind();
+		vbo->Activate(vertices);
+		ebo->Activate(indices);
+
+		vao->LinkAttrib(*vbo, 0, 3, GL_FLOAT, sizeof(Vertex), (void*)0);
+		vao->LinkAttrib(*vbo, 1, 3, GL_FLOAT, sizeof(Vertex), (void*)(3 * sizeof(float)));
+		vao->LinkAttrib(*vbo, 2, 2, GL_FLOAT, sizeof(Vertex), (void*)(6 * sizeof(float)));
+
+		vao->Unbind();
+		vbo->Unbind();
+		ebo->Unbind();
+
 	}
 
 	void Init()

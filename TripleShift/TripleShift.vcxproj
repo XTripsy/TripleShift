@@ -770,7 +770,6 @@
     <Image Include="assets\board\bomb box.png" />
     <Image Include="assets\board\box.png" />
     <Image Include="assets\board\kayu v2.png" />
-    <Image Include="assets\board\select_box.png" />
     <Image Include="assets\obstacles\books.png" />
     <Image Include="assets\player\Gaco O.png" />
     <Image Include="assets\player\Gaco X.png" />

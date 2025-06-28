@@ -1840,8 +1840,5 @@
     <Image Include="assets\VFX\explosion.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\board\select_box.png">
-      <Filter>Resource Files</Filter>
-    </Image>
   </ItemGroup>
 </Project>
