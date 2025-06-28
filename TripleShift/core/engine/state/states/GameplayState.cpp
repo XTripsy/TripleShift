@@ -1,15 +1,15 @@
 #include <iostream>
-#include <GLFW/glfw3.h>
 
-#include "GameManager.h"
-#include "InputManager.h"
+#include "Entity.h"
+#include "Transform.h"
+#include "SpriteSystem.h"
 
 #include "Level.h"
 #include "TurnTimer.h"
 #include "PlayerController.h"
 
-#include "Entity.h"
-#include "Transform.h"
+#include "GameManager.h"
+#include "InputManager.h"
 
 #include "GameplayState.h"
 
@@ -22,13 +22,13 @@ GameplayState::GameplayState()
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Down, this), GLFW_KEY_S, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Left, this), GLFW_KEY_A, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Right, this), GLFW_KEY_D, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
-	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::SelectGaco, this), GLFW_KEY_Q, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::SelectGaco, this), GLFW_KEY_ENTER, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Up, this), GLFW_KEY_UP, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Down, this), GLFW_KEY_DOWN, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Left, this), GLFW_KEY_LEFT, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Right, this), GLFW_KEY_RIGHT, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
-	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::SelectGaco, this), GLFW_KEY_RIGHT_SHIFT, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::SelectGaco, this), GLFW_KEY_ENTER, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
 
 	level = new Level();
 
@@ -86,6 +86,7 @@ void GameplayState::Right()
 void GameplayState::SelectGaco()
 {
 	player_controller->SelectBoard();
+	level->GetSpriteSystem()->ReorderRender();
 }
 
 void GameplayState::iEnter()

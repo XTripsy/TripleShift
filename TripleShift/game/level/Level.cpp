@@ -80,6 +80,11 @@ Entity* Level::GetEntity()
     return entity;
 }
 
+SpriteSystem* Level::GetSpriteSystem()
+{
+    return sprite_system;
+}
+
 bool Level::GetButtonIsClicked(std::string button)
 {
     return mButtons[button].bIsClicked;

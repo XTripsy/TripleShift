@@ -14,6 +14,7 @@ public:
 public:
 	void SpriteBegin();
 	void SpriteUpdate();
+	void ReorderRender();
 
 private:
 	void RenderQueue();

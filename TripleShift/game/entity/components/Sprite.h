@@ -62,7 +62,6 @@ public:
 		vao->Unbind();
 		vbo->Unbind();
 		ebo->Unbind();
-
 	}
 
 	void Init()

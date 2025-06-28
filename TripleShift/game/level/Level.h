@@ -23,6 +23,7 @@ public:
 	void UpdateRenderUI();
 
     Entity* GetEntity();
+    SpriteSystem* GetSpriteSystem();
     bool GetButtonIsClicked(std::string button);
 
 private:

@@ -19,6 +19,8 @@ void SpriteSystem::SpriteBegin()
 		ptr->shader_program = shader_program;
 		ptr->Init();
 	}
+
+	ReorderRender();
 }
 
 void SpriteSystem::SpriteUpdate()
@@ -31,6 +33,13 @@ void SpriteSystem::SpriteUpdate()
 
 	shader_program->SetMatrix4Uniform("cameraMatrix", projection * view);
 
+	RenderQueue();
+}
+
+void SpriteSystem::ReorderRender()
+{
+	sprites.clear();
+
 	auto& sprite_map = entity->GetComponentMap<Sprite>();
 	for (auto& sprite : sprite_map)
 	{
@@ -39,22 +48,18 @@ void SpriteSystem::SpriteUpdate()
 		sprites.push_back(ptr);
 	}
 
-	RenderQueue();
-}
-
-void SpriteSystem::RenderQueue()
-{
 	std::sort(sprites.begin(), sprites.end(), [](Sprite* a, Sprite* b)
 		{
 			return a->layer < b->layer;
 		}
 	);
+}
 
+void SpriteSystem::RenderQueue()
+{
 	for (auto& ptr : sprites)
 	{
 		ptr->transform->Update();
 		ptr->Update();
 	}
-
-	sprites.clear();
 }

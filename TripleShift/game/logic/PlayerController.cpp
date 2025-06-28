@@ -57,9 +57,14 @@ void PlayerController::SelectBoard()
 
 		if (entity->GetComponent<Sprite>(GetGaco(target_layer))) return;
 
+		/*if (target_layer == 13)
+			target_layer = 0;*/
+
 		entity->GetComponent<Transform>(gaco_selected)->position = gaco_matrix[(int)index.x][(int)index.y].normal;
 		entity->GetComponent<Sprite>(gaco_selected)->layer = target_layer;
 		gacos[gaco_selected] = target_layer;
+
+		std::cout << entity->GetComponent<Sprite>(gaco_selected)->layer << std::endl;
 
 		gaco_selected = 0;
 		target_layer = 0;
