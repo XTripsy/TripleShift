@@ -11,6 +11,13 @@ struct board
 	int layer;
 };
 
+struct gaco_positions
+{
+	glm::vec3 up;
+	glm::vec3 normal;
+	glm::vec3 down;
+};
+
 class PlayerController
 {
 public:
@@ -41,6 +48,12 @@ private:
 	int gaco_selected;
 	int target_layer;
 	std::unordered_map<int, int> gacos;
+	gaco_positions gaco_matrix[3][3] =
+	{
+		{ {glm::vec3(0, 0, 0), glm::vec3(0, -0.1f, 0)        , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.15f, -0.0175f, 0.1f), glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.3f, 0.065f, 0), glm::vec3(0, 0, 0)} },
+		{ {glm::vec3(0, 0, 0), glm::vec3(-0.15f, -0.0175f, 0), glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0, 0.07f, 0)          , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.15f, 0.15f, 0), glm::vec3(0, 0, 0)} },
+		{ {glm::vec3(0, 0, 0), glm::vec3(-0.3f, 0.065f, 0.1f), glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(-0.15f, 0.15f, 0.1f)  , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0, 0.235f, 0)   , glm::vec3(0, 0, 0)} }
+	};
 };
 
 #endif

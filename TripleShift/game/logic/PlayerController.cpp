@@ -53,7 +53,11 @@ void PlayerController::SelectGaco()
 
 	if (gaco_selected > 0 && target_layer > 0)
 	{
+		if (entity->GetComponent<Sprite>(GetGaco(target_layer))) return;
+
+		entity->GetComponent<Transform>(gaco_selected)->position = gaco_matrix[(int)index.x][(int)index.y].normal;
 		entity->GetComponent<Sprite>(gaco_selected)->layer = target_layer;
+		gacos[gaco_selected] = target_layer;
 		std::cout << entity->GetComponent<Sprite>(gaco_selected)->layer << "|" << target_layer << std::endl;
 
 		gaco_selected = 0;
