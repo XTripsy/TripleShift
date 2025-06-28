@@ -27,17 +27,19 @@ public:
 
 private:
 	void AddGaco(int id, int layer);
+	void SelectGaco(int min, int max);
 	int GetGaco(int layer);
 
 public:
-	void AddGaco();
+	void initGaco();
+	void SelectBoard();
 	void ChangePosition(int x, int y);
-	void SelectGaco();
 
 private:
 	Entity* entity;
 
 	glm::vec2 index = glm::vec2(1, 1);
+	glm::vec2 clamp_index = glm::vec2(0, 2);
 	board id_matrix[3][3] =
 	{
 		{ { -1,  2 }, { -3,  6 }, { -6, 12 } },

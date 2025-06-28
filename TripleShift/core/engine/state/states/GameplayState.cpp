@@ -22,7 +22,13 @@ GameplayState::GameplayState()
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Down, this), GLFW_KEY_S, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Left, this), GLFW_KEY_A, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Right, this), GLFW_KEY_D, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
-	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::SelectGaco, this), GLFW_KEY_ENTER, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::SelectGaco, this), GLFW_KEY_Q, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Up, this), GLFW_KEY_UP, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Down, this), GLFW_KEY_DOWN, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Left, this), GLFW_KEY_LEFT, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Right, this), GLFW_KEY_RIGHT, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::SelectGaco, this), GLFW_KEY_RIGHT_SHIFT, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
 
 	level = new Level();
 
@@ -79,7 +85,7 @@ void GameplayState::Right()
 
 void GameplayState::SelectGaco()
 {
-	player_controller->SelectGaco();
+	player_controller->SelectBoard();
 }
 
 void GameplayState::iEnter()
@@ -88,7 +94,7 @@ void GameplayState::iEnter()
 		GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious) != EGameState::eGameplayPlayerTwo)
 	{
 		level->LoadLevel("gameplay_level.json");
-		player_controller->AddGaco();
+		player_controller->initGaco();
 	}
 
 	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne)
