@@ -1,6 +1,121 @@
 {
     "Object": {
 
+        "window_board": {
+            "id": 100,
+            "layer": 100,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, 0.1, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 1.2, 1.2, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/window base.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "window_gaco_player1": {
+            "id": 101,
+            "layer": 100,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ -0.9, 0, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.5, 0.5, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/window base.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "window_gaco_player2": {
+            "id": 102,
+            "layer": 100,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.9, 0, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.5, 0.5, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/window base.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "wadah_gaco_player1": {
+            "id": 103,
+            "layer": 99,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ -0.9, 0, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.25, 0.175, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/tempat gaco kiri.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "wadah_gaco_player2": {
+            "id": 104,
+            "layer": 99,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.9, 0, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.25, 0.175, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/tempat gaco kanan.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
         "board1": {
             "id": -1,
             "layer": 2,
@@ -12,7 +127,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0, -0.17, 0 ],
+                    "position": [ 0, -0.17, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -35,7 +150,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ -0.15, -0.085, 0 ],
+                    "position": [ -0.15, -0.085, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -58,7 +173,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0.15, -0.085, 0 ],
+                    "position": [ 0.15, -0.085, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -81,7 +196,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ -0.3, 0, 0 ],
+                    "position": [ -0.3, 0, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -104,7 +219,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0, 0, 0 ],
+                    "position": [ 0, 0, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -127,7 +242,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0.3, 0, 0 ],
+                    "position": [ 0.3, 0, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -150,7 +265,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ -0.15, 0.085, 0 ],
+                    "position": [ -0.15, 0.085, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -173,7 +288,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0.15, 0.085, 0 ],
+                    "position": [ 0.15, 0.085, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -196,7 +311,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0, 0.17, 0 ],
+                    "position": [ 0, 0.17, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.3, 0.3, 0 ]
                 },
@@ -210,7 +325,7 @@
 
         "gaco_p1_1": {
             "id": 1,
-            "layer": 17,
+            "layer": 0,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -221,7 +336,7 @@
                 "transform": {
                     "position": [ 0, 0.235, 0 ],
                     "rotation": [ 0 ],
-                    "scale": [ 0.1, 0.1, 0 ]
+                    "scale": [ 0, 0, 0 ]
                 },
 
                 "sprite": {
@@ -233,7 +348,7 @@
 
         "gaco_p1_2": {
             "id": 2,
-            "layer": 15,
+            "layer": 0,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -244,7 +359,7 @@
                 "transform": {
                     "position": [ 0.15, 0.15, 0 ],
                     "rotation": [ 0 ],
-                    "scale": [ 0.1, 0.1, 0 ]
+                    "scale": [ 0, 0, 0 ]
                 },
 
                 "sprite": {
@@ -256,7 +371,7 @@
 
         "gaco_p1_3": {
             "id": 3,
-            "layer": 1,
+            "layer": 0,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -267,7 +382,7 @@
                 "transform": {
                     "position": [ 0, -0.1, 0 ],
                     "rotation": [ 0 ],
-                    "scale": [ 0.1, 0.1, 0 ]
+                    "scale": [ 0, 0, 0 ]
                 },
 
                 "sprite": {
@@ -279,7 +394,7 @@
 
         "gaco_p2_1": {
             "id": 4,
-            "layer": 9,
+            "layer": 0,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -290,7 +405,7 @@
                 "transform": {
                     "position": [ 0, 0.07, 0 ],
                     "rotation": [ 0 ],
-                    "scale": [ 0.1, 0.1, 0 ]
+                    "scale": [ 0, 0, 0 ]
                 },
 
                 "sprite": {
@@ -302,7 +417,7 @@
 
         "gaco_p2_2": {
             "id": 5,
-            "layer": 11,
+            "layer": 0,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -313,7 +428,7 @@
                 "transform": {
                     "position": [ 0.3, 0.065, 0 ],
                     "rotation": [ 0 ],
-                    "scale": [ 0.1, 0.1, 0 ]
+                    "scale": [ 0, 0, 0 ]
                 },
 
                 "sprite": {
@@ -325,7 +440,7 @@
 
         "gaco_p3_3": {
             "id": 6,
-            "layer": 3,
+            "layer": 0,
 
             "shaders": {
                 "vertex": "core/graphics_pipeline/shaders/object.vert",
@@ -336,7 +451,7 @@
                 "transform": {
                     "position": [ -0.15, -0.0175, 0 ],
                     "rotation": [ 0 ],
-                    "scale": [ 0.1, 0.1, 0 ]
+                    "scale": [ 0, 0, 0 ]
                 },
 
                 "sprite": {

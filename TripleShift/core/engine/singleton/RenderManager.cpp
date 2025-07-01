@@ -17,7 +17,8 @@ void RenderManager::iInit()
 
 void RenderManager::iUpdate()
 {
-	glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+	//glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
+	glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
 	glBindFramebuffer(GL_FRAMEBUFFER, 0);
 	glViewport(0, 0, GameManager::GetInstance().GetSizeWindow().x, GameManager::GetInstance().GetSizeWindow().y);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);

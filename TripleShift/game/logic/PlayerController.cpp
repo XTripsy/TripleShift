@@ -5,37 +5,78 @@
 
 #include "PlayerController.h"
 
-void PlayerController::AddGaco(int id, int layer)
-{
-	gacos.insert({ id, layer });
-}
-
 int PlayerController::GetGaco(int layer)
 {
-	for (auto ids : gacos)
+	for (int i = 1; i < 7; i++)
 	{
-		if (ids.second == layer)
-			return ids.first;
+		if (entity->GetComponent<Sprite>(i)->layer == layer)
+			return i;
 	}
 
 	return 0;
 }
 
-void PlayerController::initGaco()
+void PlayerController::WinLoseCondition()
 {
-	for (int i = 1; i < 7; i++)
+	int player = 0;
+
+	for (int i = 0; i < 3; i++)
 	{
-		auto* temp_entity = entity->GetComponent<Sprite>(i);
-		AddGaco(i, temp_entity->layer);
+		for (int j = 0; j < 3; j++)
+		{
+			int id = GetGaco(id_matrix[i][j].layer-1);
+			if (id > 0)
+			{
+				if (id >= 1 && id <= 3)
+					gaco_condition_matrix[i][j] = 1;
+				else if (id >= 4 && id <= 6)
+					gaco_condition_matrix[i][j] = 2;
+				else
+					gaco_condition_matrix[i][j] = 0;
+			}
+		}
+	}
+
+	for (int i = 1; i < 3; i++)
+	{
+		for (int j = 0; j < 3; j++)
+		{
+			if (gaco_condition_matrix[j][0] == i && gaco_condition_matrix[j][1] == i && gaco_condition_matrix[j][2] == i)
+				player = i;
+
+			if (gaco_condition_matrix[0][j] == i && gaco_condition_matrix[1][j] == i && gaco_condition_matrix[2][j] == i)
+				player = i;
+		}
+
+		if (gaco_condition_matrix[0][0] == i && gaco_condition_matrix[1][1] == i && gaco_condition_matrix[2][2] == i)
+			player = i;
+	
+		if (gaco_condition_matrix[0][2] == i && gaco_condition_matrix[1][1] == i && gaco_condition_matrix[2][0] == i)
+			player = i;
+	}
+
+	switch (player)
+	{
+	case 1:
+		std::cout << "PLAYER 1 MENANG" << std::endl;
+		break;
+	case 2:
+		std::cout << "PLAYER 2 MENANG" << std::endl;
+		break;
+	default:
+		break;
 	}
 }
 
 void PlayerController::ChangePosition(int x, int y)
 {
-	index += glm::vec2(x, y);
+	glm::vec2 next = index + glm::vec2(x, y);
 
-	index.x = std::clamp(index.x, clamp_index.x, clamp_index.y);
-	index.y = std::clamp(index.y, clamp_index.x, clamp_index.y);
+	if (next.x < clamp_index_min.x || next.x > clamp_index_max.x ||
+		next.y < clamp_index_min.y || next.y > clamp_index_max.y)
+		return;
+
+	index = next;
 
 	for (int i = -1; i > -10; i--)
 	{
@@ -44,6 +85,13 @@ void PlayerController::ChangePosition(int x, int y)
 
 	int index_id = id_matrix[(int)index.x][(int)index.y].id;
 	entity->GetComponent<Sprite>(index_id)->ChangeColor(glm::vec3(1.3f, 1.3f, 1.3f));
+
+	if (bIsPlacement)
+	{
+		gaco_selected = 0;
+		target_layer = 0;
+		bIsPlacement = false;
+	}
 }
 
 void PlayerController::SelectBoard()
@@ -53,21 +101,24 @@ void PlayerController::SelectBoard()
 
 	if (gaco_selected > 0 && target_layer > 0)
 	{
-		clamp_index = glm::vec2(0, 2);
-
-		if (entity->GetComponent<Sprite>(GetGaco(target_layer))) return;
-
-		/*if (target_layer == 13)
-			target_layer = 0;*/
+		if (entity->GetComponent<Sprite>(GetGaco(target_layer)) && !bIsPlacement)
+		{
+			gaco_selected = 0;
+			target_layer = 0;
+			clamp_index_min = glm::vec2(0, 0);
+			clamp_index_max = glm::vec2(2, 2);
+			return;
+		}
 
 		entity->GetComponent<Transform>(gaco_selected)->position = gaco_matrix[(int)index.x][(int)index.y].normal;
+		entity->GetComponent<Transform>(gaco_selected)->scale = glm::vec3(0.1f, 0.1f, 0);
 		entity->GetComponent<Sprite>(gaco_selected)->layer = target_layer;
-		gacos[gaco_selected] = target_layer;
 
-		std::cout << entity->GetComponent<Sprite>(gaco_selected)->layer << std::endl;
-
+		WinLoseCondition();
 		gaco_selected = 0;
 		target_layer = 0;
+		clamp_index_min = glm::vec2(0, 0);
+		clamp_index_max = glm::vec2(2, 2);
 
 		EGameState next_state = (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne) ? EGameState::eGameplayPlayerTwo : EGameState::eGameplayPlayerOne;
 		GameManager::GetInstance().GetGameState().ChangeState(next_state);
@@ -91,13 +142,31 @@ void PlayerController::SelectGaco(int min, int max)
 	int index_layer = id_matrix[(int)index.x][(int)index.y].layer;
 	int id = GetGaco(index_layer - 1);
 
-	if (!(id >= min && id <= max)) return;
+	if (!(id >= min && id <= max))
+	{
+		for (int i = min; i <= max; i++)
+		{
+			if (entity->GetComponent<Transform>(i)->scale == glm::vec3(0, 0, 0))
+			{
+				bIsPlacement = true;
+				gaco_selected = i;
+				return;
+			}
+		}
 
-	clamp_index.x = index.x - 1;
-	clamp_index.y = index.y + 1;
-	
-	clamp_index.x = std::clamp(clamp_index.x, 0.0f, 2.0f);
-	clamp_index.y = std::clamp(clamp_index.y, 0.0f, 2.0f);
+		return;
+	}
+
+	bIsPlacement = false;
+
+	clamp_index_min = glm::vec2(index.x - 1, index.y - 1);
+	clamp_index_max = glm::vec2(index.x + 1, index.y + 1);
+
+	clamp_index_min.x = std::clamp(clamp_index_min.x, 0.0f, 2.0f);
+	clamp_index_min.y = std::clamp(clamp_index_min.y, 0.0f, 2.0f);
+
+	clamp_index_max.x = std::clamp(clamp_index_max.x, 0.0f, 2.0f);
+	clamp_index_max.y = std::clamp(clamp_index_max.y, 0.0f, 2.0f);
 
 	gaco_selected = GetGaco(target_layer);
 }

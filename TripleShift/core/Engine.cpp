@@ -27,7 +27,7 @@ void Engine::INIT()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    game_manager->CreateMainWindow(800, 800);
+    game_manager->CreateMainWindow(1000, 1000);
 
     if (!game_manager->GetWindow())
     {

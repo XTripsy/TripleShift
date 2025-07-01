@@ -773,6 +773,16 @@
     <Image Include="assets\obstacles\books.png" />
     <Image Include="assets\player\Gaco O.png" />
     <Image Include="assets\player\Gaco X.png" />
+    <Image Include="assets\UI\angka romawi kanan 1.png" />
+    <Image Include="assets\UI\angka romawi kanan 2.png" />
+    <Image Include="assets\UI\angka romawi kanan 3.png" />
+    <Image Include="assets\UI\angka romawi kiri 1.png" />
+    <Image Include="assets\UI\angka romawi kiri 2.png" />
+    <Image Include="assets\UI\angka romawi kiri 3.png" />
+    <Image Include="assets\UI\tempat gaco kanan.png" />
+    <Image Include="assets\UI\tempat gaco kiri.png" />
+    <Image Include="assets\UI\window base tanpa pivot.png" />
+    <Image Include="assets\UI\window base.png" />
     <Image Include="assets\VFX\explosion.png" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

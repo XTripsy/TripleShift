@@ -93,10 +93,7 @@ void GameplayState::iEnter()
 {
 	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious) != EGameState::eGameplayPlayerOne &&
 		GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious) != EGameState::eGameplayPlayerTwo)
-	{
 		level->LoadLevel("gameplay_level.json");
-		player_controller->initGaco();
-	}
 
 	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne)
 		std::cout << "-----------------------inputPlayerOne--" << std::endl;
