@@ -27,7 +27,7 @@ void Engine::INIT()
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
-    game_manager->CreateMainWindow(1000, 1000);
+    game_manager->CreateMainWindow(1080, 1080);
 
     if (!game_manager->GetWindow())
     {
@@ -48,11 +48,11 @@ void Engine::INIT()
     glfwSetFramebufferSizeCallback(game_manager->GetWindow(), Engine::framebuffer_size_callback);
     glfwSetKeyCallback(game_manager->GetWindow(), Engine::key_callback);
 
-    time_manager->iInit();
-    game_manager->iInit();
-    input_manager->iInit();
-    ui_manager->iInit();
     render_manager->iInit();
+    ui_manager->iInit();
+    game_manager->iInit();
+    time_manager->iInit();
+    input_manager->iInit();
 }
 
 void Engine::UPDATE()

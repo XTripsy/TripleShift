@@ -2,12 +2,15 @@
 #include <iostream>
 #include <string>
 
+
 #include "Entity.h"
 #include <Transform.h>
 #include <Sprite.h>
 
 #include "ShaderProgram.h"
 #include "SpriteSystem.h"
+
+#include "GameManager.h"
 
 #include "Level.h"
 
@@ -37,9 +40,7 @@ void Level::LoadLevel(std::string level)
         file >> data;
 
         CreateEntity();
-        ParseEntity();
-        CreateTextBlock();
-        CreateButton();
+        CreateUI();
 
         std::cout << "LOAD JSON" << std::endl;
     }
@@ -58,21 +59,38 @@ void Level::UpdateRenderObject()
 
 void Level::UpdateRenderUI()
 {
-    if (!mTextBlocks.empty())
+    //ImGui::SetNextWindowPos(ImVec2(GameManager::GetInstance().GetSizeWindow().x/2, GameManager::GetInstance().GetSizeWindow().y/2));
+    ImGui::SetNextWindowPos(ImVec2(0, 0));
+    ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
+    ImGui::SetNextWindowBgAlpha(0.0f);
+    ImGui::Begin("##InvisibleWindow", nullptr,
+        ImGuiWindowFlags_NoTitleBar |
+        ImGuiWindowFlags_NoResize |
+        ImGuiWindowFlags_AlwaysAutoResize |
+        ImGuiWindowFlags_NoScrollbar |
+        ImGuiWindowFlags_NoScrollWithMouse |
+        ImGuiWindowFlags_NoBackground
+    );
+
+    auto& ui_textblock = entity->GetComponentMap<TextBlock>();
+
+    for (auto& var : ui_textblock)
     {
-        for (auto& text : mTextBlocks)
-        {
-            text.second.Draw();
-        }
+        void* raw = var.second;
+        TextBlock* ptr = static_cast<TextBlock*>(raw);
+        ptr->Draw();
     }
 
-    if (!mButtons.empty())
+    auto& ui_button = entity->GetComponentMap<Button>();
+
+    for (auto& var : ui_button)
     {
-        for (auto& btn : mButtons)
-        {
-            btn.second.Draw();
-        }
+        void* raw = var.second;
+        Button* ptr = static_cast<Button*>(raw);
+        ptr->Draw();
     }
+
+    ImGui::End();
 }
 
 Entity* Level::GetEntity()
@@ -87,104 +105,91 @@ SpriteSystem* Level::GetSpriteSystem()
 
 bool Level::GetButtonIsClicked(std::string button)
 {
-    return mButtons[button].bIsClicked;
+    //return mButtons[button].bIsClicked;
+    return false;
 }
 
 void Level::CreateEntity()
 {
     json object = data["Object"];
 
-    for (auto& [name, obj] : object.items()) 
+    for (auto& [name, obj] : object.items())
     {
         int id = obj["id"].get<int>();
         int layer = obj["layer"].get<int>();
+        auto& components = obj["components"];
 
-        for (auto& [comp_name, comp_val] : obj["components"].items()) 
+        if (components.contains("transform"))
         {
-            if (comp_name == "transform")
+            auto& val = components["transform"];
+            Transform temp;
+            temp.position = glm::vec3(val["position"][0].get<float>(), val["position"][1].get<float>(), val["position"][2].get<float>());
+            temp.rotation = val["rotation"][0].get<float>();
+            temp.scale = glm::vec3(val["scale"][0].get<float>(), val["scale"][1].get<float>(), val["scale"][2].get<float>());
+
+            entity->AddComponent<Transform>(id, temp);
+        }
+
+        if (components.contains("sprite"))
+        {
+            auto& val = components["sprite"];
+            Sprite temp;
+            temp.layer = layer;
+
+            temp.location_vertex = obj["shaders"]["vertex"].get<std::string>();
+            temp.location_fragment = obj["shaders"]["fragment"].get<std::string>();
+
+            temp.ChangeColor(glm::vec3(val["color"][0].get<float>(), val["color"][1].get<float>(), val["color"][2].get<float>()));
+
+            for (auto& image_path : val["image"]) 
             {
-                Transform temp;
-                temp.position = glm::vec3
-                                (
-                                    comp_val["position"][0].get<float>(), 
-                                    comp_val["position"][1].get<float>(), 
-                                    comp_val["position"][2].get<float>()
-                                );
-
-                temp.rotation = comp_val["rotation"][0].get<float>();
-                
-                temp.scale = glm::vec3
-                            (
-                                comp_val["scale"][0].get<float>(),
-                                comp_val["scale"][1].get<float>(),
-                                comp_val["scale"][2].get<float>()
-                            );
-
-                entity->AddComponent<Transform>(id, temp);
+                temp.location_textures.push_back(image_path.get<std::string>());
             }
 
-            else if (comp_name == "sprite")
-            {
-                Sprite temp;
-                temp.layer = layer;
-                temp.location_fragment = obj["shaders"]["fragment"].get<std::string>();
-                temp.location_vertex = obj["shaders"]["vertex"].get<std::string>();
-                temp.ChangeColor(glm::vec3
-                                    (
-                                        comp_val["color"][0].get<float>(),
-                                        comp_val["color"][1].get<float>(),
-                                        comp_val["color"][2].get<float>()
-                                    )
-                                );
+            temp.transform = entity->GetComponent<Transform>(id);
 
-                for (auto& val : comp_val["image"])
-                {
-                    temp.location_textures.push_back(val.get<std::string>());
-                }
-
-                entity->AddComponent<Sprite>(id, temp);
-            }
-
-            else
-                std::cout << "Unknown component: " << comp_name << "\n";
+            entity->AddComponent<Sprite>(id, temp);
         }
     }
 }
 
-void Level::ParseEntity()
+void Level::CreateUI()
 {
-    json object = data["Object"];
+    json ui = data["UI"];
 
-    for (auto& [name, obj] : object.items())
+    for (auto& [name, obj] : ui.items())
     {
         int id = obj["id"].get<int>();
+        auto& components = obj["components"];
 
-        Sprite* sprite = entity->GetComponent<Sprite>(id);
-        if (sprite)
-            sprite->transform = entity->GetComponent<Transform>(id);
+        glm::vec2 position = glm::vec2(0, 0);
+        glm::vec2 scale = glm::vec2(0, 0);
 
-    }
-}
+        if (components.contains("transform"))
+        {
+            auto& val = components["transform"];
+            position = glm::vec2(val["position"][0].get<float>(), val["position"][1].get<float>());
+            scale = glm::vec2(val["scale"][0].get<float>(), val["scale"][1].get<float>());
+        }
 
-void Level::CreateTextBlock()
-{
-    json text = data["UI"]["textblock"];
+        if (components.contains("textblock"))
+        {
+            auto& val = components["textblock"];
+            TextBlock temp;
+            temp.label = val["label"].get<std::string>();
+            temp.position = position;
+            temp.size = scale.x;
+            entity->AddComponent<TextBlock>(id, temp);
+        }
 
-    for (auto& [key, value] : text.items())
-    {
-        mTextBlocks[value["label"]] = TextBlock(value["label"], value["size"]);
-    }
-}
-
-void Level::CreateButton()
-{
-    json button = data["UI"]["button"];
-
-    for (auto& [key, value] : button.items())
-    {
-        std::string label = value["label"];
-        ImVec2 size(value["size"][0], value["size"][1]);
-
-        mButtons[label] = Button{ label, size };
+        if (components.contains("button"))
+        {
+            auto& val = components["button"];
+            Button temp;
+            temp.label = val["label"].get<std::string>();
+            temp.position = position;
+            temp.size = scale;
+            entity->AddComponent<Button>(id, temp);
+        }
     }
 }

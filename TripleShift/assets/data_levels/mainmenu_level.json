@@ -1,42 +1,6 @@
 {
     "Object": {
-
-        "player": {
-            "id": 1,
-            "layer": 0,
-
-            "shaders": {
-                "vertex": "core/graphics_pipeline/shaders/object.vert",
-                "fragment": "core/graphics_pipeline/shaders/object.frag"
-            },
-
-            "components": {
-                "transform": {
-                    "position": [ 0, 0, 0 ],
-                    "rotation": [ 0 ],
-                    "scale": [ 1, 1, 0 ]
-                },
-
-                "sprite": {
-                    "image": [ "assets/obstacles/books.png" ],
-                    "color": [ 1, 1, 1 ]
-                }
-            }
-        },
-
-        "background": {
-            "id": 2,
-            "layer": 0,
-
-            "components": {
-                "transform": {
-                    "position": [ 0, 0, 0 ],
-                    "rotation": [ 0 ],
-                    "scale": [ 1, 1, 0 ]
-                }
-            }
-        }
-
+        
     },
 
     "UI": {

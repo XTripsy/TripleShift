@@ -1,8 +1,18 @@
 #include <iostream>
+#include <format>
+#include <algorithm>
+
+#include "Entity.h"
+#include "TextBlock.h"
 
 #include "TimeManager.h"
 
 #include "TurnTimer.h"
+
+void TurnTimer::SetEntity(Entity* ref)
+{
+	entity = ref;
+}
 
 void TurnTimer::StartTimer()
 {
@@ -41,6 +51,15 @@ void TurnTimer::Update()
 	if (!bIsRunning) return;
 
 	duration_left -= TimeManager::GetInstance().GetDeltaTime();
+
+	int total_seconds = static_cast<int>(std::max(0.0f, duration_left));
+
+	int minutes = total_seconds / 60;
+	int seconds = total_seconds % 60;
+
+	std::string time_format = std::format("{:02}:{:02}", minutes, seconds);
+
+	entity->GetComponent<TextBlock>(11101)->label = time_format;
 
 	if (duration_left > 0.0f) return;
 

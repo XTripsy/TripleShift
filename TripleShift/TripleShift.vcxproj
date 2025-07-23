@@ -779,6 +779,12 @@
     <Image Include="assets\UI\angka romawi kiri 1.png" />
     <Image Include="assets\UI\angka romawi kiri 2.png" />
     <Image Include="assets\UI\angka romawi kiri 3.png" />
+    <Image Include="assets\UI\info arrow.png" />
+    <Image Include="assets\UI\info wasd.png" />
+    <Image Include="assets\UI\kardus gaco o.png" />
+    <Image Include="assets\UI\kardus gaco x.png" />
+    <Image Include="assets\UI\scoreboard.png" />
+    <Image Include="assets\UI\stopwatch.png" />
     <Image Include="assets\UI\tempat gaco kanan.png" />
     <Image Include="assets\UI\tempat gaco kiri.png" />
     <Image Include="assets\UI\window base tanpa pivot.png" />

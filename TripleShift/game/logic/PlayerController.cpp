@@ -148,6 +148,14 @@ void PlayerController::SelectGaco(int min, int max)
 		{
 			if (entity->GetComponent<Transform>(i)->scale == glm::vec3(0, 0, 0))
 			{
+				entity->GetComponent<Transform>(102 + i)->scale = glm::zero<glm::vec3>();
+
+				if (i == 3)
+					entity->GetComponent<Transform>(101)->scale = glm::zero<glm::vec3>();
+
+				if (i == 6)
+					entity->GetComponent<Transform>(102)->scale = glm::zero<glm::vec3>();
+
 				bIsPlacement = true;
 				gaco_selected = i;
 				return;

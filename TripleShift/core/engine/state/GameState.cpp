@@ -17,6 +17,7 @@ void GameState::Init()
 
 	current_state = states[EGameState::eMainMenu].get();
 	current_state->iEnter();
+	ChangeState(EGameState::eGameplayPlayerOne);
 }
 
 void GameState::UpdateLogic()

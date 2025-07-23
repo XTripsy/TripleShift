@@ -22,6 +22,11 @@ private:
 	void Right();
 	void SelectGaco();
 
+	void MoveUp();
+	void MoveDown();
+	void MoveLeft();
+	void MoveRight();
+
 private:
 	PlayerController* player_controller;
 	TurnTimer* turn_timer;

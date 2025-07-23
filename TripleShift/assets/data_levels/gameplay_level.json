@@ -1,6 +1,52 @@
 {
     "Object": {
 
+        "score": {
+            "id": 201,
+            "layer": 100,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, 1.05, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.6, 0.3, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/scoreboard.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "timer": {
+            "id": 200,
+            "layer": 100,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, 0.75, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.5, 0.2, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/stopwatch.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
         "window_board": {
             "id": 100,
             "layer": 100,
@@ -12,7 +58,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0, 0.1, -1.5 ],
+                    "position": [ 0, 0, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 1.2, 1.2, 0 ]
                 },
@@ -37,7 +83,7 @@
                 "transform": {
                     "position": [ -0.9, 0, -1.5 ],
                     "rotation": [ 0 ],
-                    "scale": [ 0.5, 0.5, 0 ]
+                    "scale": [ 0.55, 0.55, 0 ]
                 },
 
                 "sprite": {
@@ -60,7 +106,7 @@
                 "transform": {
                     "position": [ 0.9, 0, -1.5 ],
                     "rotation": [ 0 ],
-                    "scale": [ 0.5, 0.5, 0 ]
+                    "scale": [ 0.55, 0.55, 0 ]
                 },
 
                 "sprite": {
@@ -70,7 +116,30 @@
             }
         },
 
-        "wadah_gaco_player1": {
+        "window_info": {
+            "id": 199,
+            "layer": 100,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0, -0.75, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.3, 0.2, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/info wasd.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "wadah_gaco_player1_1": {
             "id": 103,
             "layer": 99,
 
@@ -81,19 +150,19 @@
 
             "components": {
                 "transform": {
-                    "position": [ -0.9, 0, -1.5 ],
+                    "position": [ -0.93, 0.04, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.25, 0.175, 0 ]
                 },
 
                 "sprite": {
-                    "image": [ "assets/UI/tempat gaco kiri.png" ],
+                    "image": [ "assets/UI/kardus gaco x.png" ],
                     "color": [ 1, 1, 1 ]
                 }
             }
         },
 
-        "wadah_gaco_player2": {
+        "wadah_gaco_player1_2": {
             "id": 104,
             "layer": 99,
 
@@ -104,13 +173,105 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0.9, 0, -1.5 ],
+                    "position": [ -0.76, -0.03, -1.4 ],
                     "rotation": [ 0 ],
                     "scale": [ 0.25, 0.175, 0 ]
                 },
 
                 "sprite": {
-                    "image": [ "assets/UI/tempat gaco kanan.png" ],
+                    "image": [ "assets/UI/kardus gaco x.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "wadah_gaco_player1_3": {
+            "id": 105,
+            "layer": 99,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ -0.98, -0.11, -1.4 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.25, 0.175, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/kardus gaco x.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "wadah_gaco_player2_1": {
+            "id": 106,
+            "layer": 99,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.93, 0.04, -1.5 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.25, 0.175, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/kardus gaco o.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "wadah_gaco_player2_2": {
+            "id": 107,
+            "layer": 99,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.76, -0.03, -1.4 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.25, 0.175, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/kardus gaco o.png" ],
+                    "color": [ 1, 1, 1 ]
+                }
+            }
+        },
+
+        "wadah_gaco_player2_3": {
+            "id": 108,
+            "layer": 99,
+
+            "shaders": {
+                "vertex": "core/graphics_pipeline/shaders/object.vert",
+                "fragment": "core/graphics_pipeline/shaders/object.frag"
+            },
+
+            "components": {
+                "transform": {
+                    "position": [ 0.98, -0.11, -1.4 ],
+                    "rotation": [ 0 ],
+                    "scale": [ 0.25, 0.175, 0 ]
+                },
+
+                "sprite": {
+                    "image": [ "assets/UI/kardus gaco o.png" ],
                     "color": [ 1, 1, 1 ]
                 }
             }
@@ -334,7 +495,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0, 0.235, 0 ],
+                    "position": [ 0, 0.235, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0, 0, 0 ]
                 },
@@ -357,7 +518,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0.15, 0.15, 0 ],
+                    "position": [ 0.15, 0.15, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0, 0, 0 ]
                 },
@@ -380,7 +541,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0, -0.1, 0 ],
+                    "position": [ 0, -0.1, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0, 0, 0 ]
                 },
@@ -403,7 +564,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0, 0.07, 0 ],
+                    "position": [ 0, 0.07, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0, 0, 0 ]
                 },
@@ -426,7 +587,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ 0.3, 0.065, 0 ],
+                    "position": [ 0.3, 0.065, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0, 0, 0 ]
                 },
@@ -449,7 +610,7 @@
 
             "components": {
                 "transform": {
-                    "position": [ -0.15, -0.0175, 0 ],
+                    "position": [ -0.15, -0.0175, -1.5 ],
                     "rotation": [ 0 ],
                     "scale": [ 0, 0, 0 ]
                 },
@@ -457,6 +618,25 @@
                 "sprite": {
                     "image": [ "assets/player/Gaco O.png" ],
                     "color": [ 1, 1, 1 ]
+                }
+            }
+        }
+
+    },
+
+    "UI": {
+
+        "timer": {
+            "id": 11101,
+
+            "components": {
+                "transform": {
+                    "position": [ 500, 200 ],
+                    "scale": [ 2, 0 ]
+                },
+
+                "textblock": {
+                    "label": "KONTOL"
                 }
             }
         }

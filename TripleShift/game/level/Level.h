@@ -28,9 +28,7 @@ public:
 
 private:
     void CreateEntity();
-    void ParseEntity();
-    void CreateTextBlock();
-    void CreateButton();
+    void CreateUI();
 
 private:
     json data;
@@ -39,9 +37,6 @@ private:
 
     Entity* entity;
     SpriteSystem* sprite_system;
-
-    std::unordered_map<std::string, TextBlock> mTextBlocks;
-    std::unordered_map<std::string, Button> mButtons;
 
 };
 

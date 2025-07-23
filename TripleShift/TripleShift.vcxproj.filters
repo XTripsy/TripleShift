@@ -1870,5 +1870,23 @@
     <Image Include="assets\UI\angka romawi kiri 3.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="assets\UI\kardus gaco x.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\kardus gaco o.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\info arrow.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\info wasd.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\stopwatch.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\scoreboard.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>

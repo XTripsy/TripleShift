@@ -30,9 +30,15 @@ GameplayState::GameplayState()
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::Right, this), GLFW_KEY_RIGHT, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::SelectGaco, this), GLFW_KEY_ENTER, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
 
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::MoveUp, this), GLFW_KEY_I, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::MoveDown, this), GLFW_KEY_K, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::MoveLeft, this), GLFW_KEY_J, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::MoveRight, this), GLFW_KEY_L, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+
 	level = new Level();
 
 	turn_timer = new TurnTimer();
+	turn_timer->SetEntity(level->GetEntity());
 	turn_timer->SetDurationTimer(155.0f);
 	turn_timer->StartTimer();
 
@@ -41,14 +47,18 @@ GameplayState::GameplayState()
 
 void GameplayState::InputPlayerOne()
 {
-	std::cout << "-------------------------inputPlayerOne" << std::endl;
-	GameManager::GetInstance().GetGameState().ChangeState(EGameState::ePauseMenu);
+	GameManager::GetInstance().SetIsExit(true);
+	glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);
+	//std::cout << "-------------------------inputPlayerOne" << std::endl;
+	//GameManager::GetInstance().GetGameState().ChangeState(EGameState::ePauseMenu);
 }
 
 void GameplayState::InputPlayerTwo()
 {
-	std::cout << "-------------------------inputPlayerTwo" << std::endl;
-	GameManager::GetInstance().GetGameState().ChangeState(EGameState::ePauseMenu);
+	GameManager::GetInstance().SetIsExit(true);
+	glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);
+	//std::cout << "-------------------------inputPlayerTwo" << std::endl;
+	//GameManager::GetInstance().GetGameState().ChangeState(EGameState::ePauseMenu);
 }
 
 void GameplayState::Timer()
@@ -89,6 +99,42 @@ void GameplayState::SelectGaco()
 	level->GetSpriteSystem()->ReorderRender();
 }
 
+void GameplayState::MoveUp()
+{
+	level->GetEntity()->GetComponent<Transform>(104)->position.y += 0.01f;
+
+	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.x << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.y << std::endl;
+	std::cout << "----------------------------------------------" << std::endl;
+}
+
+void GameplayState::MoveDown()
+{
+	level->GetEntity()->GetComponent<Transform>(104)->position.y -= 0.01f;
+
+	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.x << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.y << std::endl;
+	std::cout << "----------------------------------------------" << std::endl;
+}
+
+void GameplayState::MoveLeft()
+{
+	level->GetEntity()->GetComponent<Transform>(104)->position.x -= 0.01f;
+
+	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.x << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.y << std::endl;
+	std::cout << "----------------------------------------------" << std::endl;
+}
+
+void GameplayState::MoveRight()
+{
+	level->GetEntity()->GetComponent<Transform>(104)->position.x += 0.01f;
+
+	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.x << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.y << std::endl;
+	std::cout << "----------------------------------------------" << std::endl;
+}
+
 void GameplayState::iEnter()
 {
 	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious) != EGameState::eGameplayPlayerOne &&
@@ -100,6 +146,9 @@ void GameplayState::iEnter()
 
 	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerTwo)
 		std::cout << "--inputPlayerTwo-----------------------" << std::endl;
+
+	std::string info = (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne) ? "assets/UI/info wasd.png" : "assets/UI/info arrow.png";
+	level->GetEntity()->GetComponent<Sprite>(199)->ChangeTexture(info);
 
 	player_controller->ChangePosition(0, 0);
 }
@@ -128,7 +177,7 @@ void GameplayState::iUpdateRenderObject()
 
 void GameplayState::iUpdateRenderUI()
 {
-
+	level->UpdateRenderUI();
 }
 
 void GameplayState::iExit()

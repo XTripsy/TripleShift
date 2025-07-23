@@ -56,7 +56,7 @@ void MainMenuState::iUpdateRenderObject()
 
 void MainMenuState::iUpdateRenderUI()
 {
-	ImGui::SetNextWindowPos(ImVec2(10, GameManager::GetInstance().GetSizeWindow().y / 2));
+	/*ImGui::SetNextWindowPos(ImVec2(10, GameManager::GetInstance().GetSizeWindow().y / 2));
 	ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
 	ImGui::SetNextWindowBgAlpha(0.0f);
 	ImGui::Begin("##InvisibleWindow", nullptr,
@@ -66,11 +66,11 @@ void MainMenuState::iUpdateRenderUI()
 		ImGuiWindowFlags_NoScrollbar |
 		ImGuiWindowFlags_NoScrollWithMouse |
 		ImGuiWindowFlags_NoBackground
-	);
+	);*/
 
 	level->UpdateRenderUI();
 
-	ImGui::End();
+	//ImGui::End();
 }
 
 void MainMenuState::iExit()

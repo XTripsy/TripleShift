@@ -40,10 +40,10 @@ void SpriteSystem::ReorderRender()
 {
 	sprites.clear();
 
-	auto& sprite_map = entity->GetComponentMap<Sprite>();
-	for (auto& sprite : sprite_map)
+	auto& sprite = entity->GetComponentMap<Sprite>();
+	for (auto& var : sprite)
 	{
-		void* raw = sprite.second;
+		void* raw = var.second;
 		Sprite* ptr = static_cast<Sprite*>(raw);
 		sprites.push_back(ptr);
 	}

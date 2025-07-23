@@ -63,9 +63,9 @@ private:
 	};
 	positions gaco_matrix[3][3] =
 	{
-		{ {glm::vec3(0, 0, 0), glm::vec3(0, -0.1f, 0)        , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.15f, -0.0175f, 0)   , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.3f, 0.065f, 0), glm::vec3(0, 0, 0)} },
-		{ {glm::vec3(0, 0, 0), glm::vec3(-0.15f, -0.0175f, 0), glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0, 0.07f, 0)          , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.15f, 0.15f, 0), glm::vec3(0, 0, 0)} },
-		{ {glm::vec3(0, 0, 0), glm::vec3(-0.3f, 0.065f, 0)   , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(-0.15f, 0.15f, 0)     , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0, 0.235f, 0)   , glm::vec3(0, 0, 0)} }
+		{ {glm::vec3(0, 0, 0), glm::vec3(0, -0.1f, -1.5)        , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.15f, -0.0175f, -1.5)   , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.3f, 0.065f, -1.5), glm::vec3(0, 0, 0)} },
+		{ {glm::vec3(0, 0, 0), glm::vec3(-0.15f, -0.0175f, -1.5), glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0, 0.07f, -1.5)          , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.15f, 0.15f, -1.5), glm::vec3(0, 0, 0)} },
+		{ {glm::vec3(0, 0, 0), glm::vec3(-0.3f, 0.065f, -1.5)   , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(-0.15f, 0.15f, -1.5)     , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0, 0.235f, -1.5)   , glm::vec3(0, 0, 0)} }
 	};
 };
 

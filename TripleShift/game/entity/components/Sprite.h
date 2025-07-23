@@ -64,6 +64,12 @@ public:
 		ebo->Unbind();
 	}
 
+	void ChangeTexture(const std::string newTex)
+	{
+		location_textures[0] = newTex;
+		texture->Activate(location_textures[0].c_str(), "diffuse", 0, GL_RGBA, GL_UNSIGNED_BYTE);
+	}
+
 	void Init()
 	{
 		shader_program->Load(location_vertex.c_str(), location_fragment.c_str());
