@@ -631,12 +631,27 @@
 
             "components": {
                 "transform": {
-                    "position": [ 500, 200 ],
+                    "position": [ 500, 170 ],
                     "scale": [ 2, 0 ]
                 },
 
                 "textblock": {
                     "label": "KONTOL"
+                }
+            }
+        },
+
+        "score": {
+            "id": 11102,
+
+            "components": {
+                "transform": {
+                    "position": [ 455, 30 ],
+                    "scale": [ 3, 0 ]
+                },
+
+                "textblock": {
+                    "label": "0    -    0"
                 }
             }
         }

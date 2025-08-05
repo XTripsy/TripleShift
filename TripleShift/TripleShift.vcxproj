@@ -791,6 +791,9 @@
     <Image Include="assets\UI\window base.png" />
     <Image Include="assets\VFX\explosion.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Font Include="assets\font\Pixeled.ttf" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

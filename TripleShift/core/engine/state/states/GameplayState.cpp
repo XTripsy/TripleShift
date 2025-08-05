@@ -39,7 +39,8 @@ GameplayState::GameplayState()
 
 	turn_timer = new TurnTimer();
 	turn_timer->SetEntity(level->GetEntity());
-	turn_timer->SetDurationTimer(155.0f);
+	//turn_timer->SetDurationTimer(155.0f);
+	turn_timer->SetDurationTimer(15.0f);
 	turn_timer->StartTimer();
 
 	player_controller = new PlayerController(level->GetEntity());
