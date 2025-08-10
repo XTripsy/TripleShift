@@ -39,14 +39,14 @@ void MainMenuState::iEnter()
 
 void MainMenuState::iUpdateLogic()
 {
-	if (level->GetButtonIsClicked("play"))
+	/*if (level->GetButtonIsClicked("play"))
 		GameManager::GetInstance().GetGameState().ChangeState(EGameState::eGameplayPlayerOne);
 
 	if (level->GetButtonIsClicked("exit"))
 	{
 		GameManager::GetInstance().SetIsExit(true);
 		glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);
-	}
+	}*/
 }
 
 void MainMenuState::iUpdateRenderObject()

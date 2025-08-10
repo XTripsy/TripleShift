@@ -1,7 +1,23 @@
+#define GLM_ENABLE_EXPERIMENTAL
+
 #include <glad/glad.h>
 #include "GameManager.h"
 
+#include <glm/gtx/dual_quaternion.hpp>
+
 #include "RenderManager.h"
+
+glm::mat4 RenderManager::GetViewMatrix()
+{
+	matrix_view = glm::mat4(1.0f);
+	return matrix_view = glm::translate(matrix_view, glm::vec3(0, 0, -1.5f));;
+}
+
+glm::mat4 RenderManager::GetProjectionMatrix()
+{
+	matrix_projection = glm::mat4(1.0f);
+	return matrix_projection = glm::perspective(glm::radians(45.0f), (float)(600 / 600), .01f, 1000.0f);;
+}
 
 void RenderManager::iInit()
 {

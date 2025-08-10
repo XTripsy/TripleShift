@@ -83,11 +83,32 @@ public:
 		}
 	}
 
-	void UpdateKeyBindings(EGameState turn);
+	void BindMouseFunction(std::function<void()> function, int key, EInputEventType type, EGameState turn)
+	{
+		switch (turn)
+		{
+		case EGameState::eGameplayPlayerOne:
+			mPlayerOneMouseBindings[key].actionCommand[(int)type];
+			mPlayerOneMouseBindings[key].functionCommand_f[(int)type] = function;
+			break;
+		case EGameState::eGameplayPlayerTwo:
+			mPlayerTwoMouseBindings[key].actionCommand[(int)type];
+			mPlayerTwoMouseBindings[key].functionCommand_f[(int)type] = function;
+			break;
+		}
+	}
+
 	void InvokeBinding(const auto& bind, EInputEventType type);
+
+	void UpdateKeyBindings(EGameState turn);
 	bool IsKeyDown(int key);
 	bool IsKeyHold(int key);
 	bool IsKeyReleased(int key);
+
+	void UpdateMouseBindings(EGameState turn);
+	bool IsMouseDown(int key);
+	bool IsMouseHold(int key);
+	bool IsMouseReleased(int key);
 
 private:
 	std::unordered_map<int, CommandBinding> mMainMenuKeyBindings;
@@ -98,6 +119,12 @@ private:
 	std::unordered_map<int, CommandBinding> mKeyBindings;
 	std::unordered_map<int, bool> mCurrentKeys;
 	std::unordered_map<int, bool> mPreviousKeys;
+
+	std::unordered_map<int, CommandBinding> mPlayerOneMouseBindings;
+	std::unordered_map<int, CommandBinding> mPlayerTwoMouseBindings;
+	std::unordered_map<int, CommandBinding> mMouseBindings;
+	std::unordered_map<int, bool> mCurrentMouses;
+	std::unordered_map<int, bool> mPreviousMouses;
 
 public:
 	virtual void iInit() override;

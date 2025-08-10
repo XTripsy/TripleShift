@@ -3,9 +3,9 @@
 #include <iostream>
 #include <algorithm>
 
+#include "RenderManager.h"
+
 #include "Entity.h"
-#include <glm/glm.hpp>
-#include <glm/gtx/dual_quaternion.hpp>
 
 #include "SpriteSystem.h"
 
@@ -25,11 +25,8 @@ void SpriteSystem::SpriteBegin()
 
 void SpriteSystem::SpriteUpdate()
 {
-	glm::mat4 view = glm::mat4(1.0f);
-	glm::mat4 projection = glm::mat4(1.0f);
-
-	view = glm::translate(view, glm::vec3(0, 0, -1.5f));
-	projection = glm::perspective(glm::radians(45.0f), (float)(600 / 600), .01f, 1000.0f);
+	glm::mat4 view = RenderManager::GetInstance().GetViewMatrix();
+	glm::mat4 projection = RenderManager::GetInstance().GetProjectionMatrix();
 
 	shader_program->SetMatrix4Uniform("cameraMatrix", projection * view);
 

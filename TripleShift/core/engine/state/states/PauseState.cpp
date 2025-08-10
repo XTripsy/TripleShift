@@ -33,11 +33,11 @@ void PauseState::iUpdateLogic()
 {
 	GameState& state = GameManager::GetInstance().GetGameState();
 
-	if (level->GetButtonIsClicked("resume"))
+	/*if (level->GetButtonIsClicked("resume"))
 		state.ChangeState(state.GetEnumState(ETrasition::ePrevious));
 
 	if (level->GetButtonIsClicked("main menu"))
-		state.ChangeState(EGameState::eMainMenu);
+		state.ChangeState(EGameState::eMainMenu);*/
 }
 
 void PauseState::iUpdateRenderObject()

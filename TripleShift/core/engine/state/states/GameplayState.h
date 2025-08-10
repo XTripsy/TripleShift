@@ -5,6 +5,7 @@
 
 class PlayerController;
 class TurnTimer;
+class RayLine;
 
 class GameplayState : public state
 {
@@ -27,9 +28,12 @@ private:
 	void MoveLeft();
 	void MoveRight();
 
+	void OnMouseClick();
+
 private:
 	PlayerController* player_controller;
 	TurnTimer* turn_timer;
+	//RayLine* ray_line;
 
 public:
 	virtual void iEnter() override;

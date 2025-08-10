@@ -2,42 +2,62 @@
 #define PLAYERCONTROLLER_H
 
 #include "Entity.h"
-#include <unordered_map>
-#include <glm/glm.hpp>
+//#include "RayLine.h"
 
-struct board
-{
-	int id;
-	int layer;
-};
+class RayLine;
+struct GLFWwindow;
 
-struct positions
-{
-	glm::vec3 up;
-	glm::vec3 normal;
-	glm::vec3 down;
-};
+//#include <glm/glm.hpp>
+//#include <unordered_map>
+
+//struct board
+//{
+//	int id;
+//	int layer;
+//};
+//
+//struct positions
+//{
+//	glm::vec3 up;
+//	glm::vec3 normal;
+//	glm::vec3 down;
+//};
 
 class PlayerController
 {
 public:
-	PlayerController(Entity* temp) : entity(temp) {};
+	/*PlayerController(Entity& temp) : entity(temp) 
+	{ 
+		ray_line = new RayLine(temp); 
+		glfwSetCursorPosCallback(GameManager::GetInstance().GetWindow(), CursorPositionCallback);
+	};*/
+	PlayerController(Entity& temp);
 
 	~PlayerController() = default;
 
+//private:
+//	void SelectGaco(int min, int max);
+//	int GetGaco(int layer);
+//	void WinLoseCondition();
+//
+//public:
+//	void SelectBoard();
+//	void ChangePosition(int x, int y);
+
 private:
-	void SelectGaco(int min, int max);
-	int GetGaco(int layer);
-	void WinLoseCondition();
-
-public:
-	void SelectBoard();
-	void ChangePosition(int x, int y);
+	static void CursorPositionCallback(GLFWwindow* window, double xpos, double ypos);
+	void MoveCursor();
+	void SelectEntity();
+	bool PlaceGaco(int id);
+	bool MoveGaco(int id);
 
 private:
-	Entity* entity;
+	Entity& entity;
+	RayLine* ray_line;
 
-	glm::vec2 index = glm::vec2(1, 1);
+	int id_entity_selected;
+
+	/*glm::vec2 index = glm::vec2(1, 1);
 	glm::vec2 clamp_index_min = glm::vec2(0, 0);
 	glm::vec2 clamp_index_max = glm::vec2(2, 2);
 	board id_matrix[3][3] =
@@ -66,7 +86,7 @@ private:
 		{ {glm::vec3(0, 0, 0), glm::vec3(0, -0.1f, -1.5)        , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.15f, -0.0175f, -1.5)   , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.3f, 0.065f, -1.5), glm::vec3(0, 0, 0)} },
 		{ {glm::vec3(0, 0, 0), glm::vec3(-0.15f, -0.0175f, -1.5), glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0, 0.07f, -1.5)          , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0.15f, 0.15f, -1.5), glm::vec3(0, 0, 0)} },
 		{ {glm::vec3(0, 0, 0), glm::vec3(-0.3f, 0.065f, -1.5)   , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(-0.15f, 0.15f, -1.5)     , glm::vec3(0, 0, 0)}, {glm::vec3(0, 0, 0), glm::vec3(0, 0.235f, -1.5)   , glm::vec3(0, 0, 0)} }
-	};
+	};*/
 };
 
 #endif

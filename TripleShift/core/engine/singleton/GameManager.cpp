@@ -3,15 +3,17 @@
 void GameManager::CreateMainWindow(float x, float y)
 {
 	if (window) return;
-	v2Size_window = new glm::vec2(x, y);
+	size_window = new glm::vec2(x, y);
 	glfwWindowHint(GLFW_TRANSPARENT_FRAMEBUFFER, GLFW_TRUE);
 	glfwWindowHint(GLFW_DECORATED, GLFW_FALSE);
 	GLFWmonitor* primaryMonitor = glfwGetPrimaryMonitor();
 	const GLFWvidmode* mode = glfwGetVideoMode(primaryMonitor);
-	window = glfwCreateWindow(v2Size_window->x, v2Size_window->y, "TripleShift", NULL, NULL);
-	int xPos = (mode->width - v2Size_window->x) / 2;
-	int yPos = (mode->height - v2Size_window->y) / 2;
+	window = glfwCreateWindow(size_window->x, size_window->y, "TripleShift", NULL, NULL);
+	int xPos = (mode->width - size_window->x) / 2;
+	int yPos = (mode->height - size_window->y) / 2;
 	glfwSetWindowPos(window, xPos, yPos);
+
+	mouse_position = new glm::vec2(0.0f, 0.0f);
 }
 
 GLFWwindow* GameManager::GetWindow()
@@ -21,17 +23,25 @@ GLFWwindow* GameManager::GetWindow()
 
 glm::vec2& GameManager::GetSizeWindow()
 {
-	return *v2Size_window;
+	return *size_window;
+}
+
+glm::vec2& GameManager::GetMousePosition()
+{
+	double mouseX, mouseY;
+	glfwGetCursorPos(window, &mouseX, &mouseY);
+
+	return *mouse_position = glm::vec2(mouseX, mouseY);
 }
 
 void GameManager::SetIsExit(bool value)
 {
-	bIsExit = value;
+	b_is_exit = value;
 }
 
 bool GameManager::GetIsExit()
 {
-	return bIsExit;
+	return b_is_exit;
 }
 
 GameState& GameManager::GetGameState()

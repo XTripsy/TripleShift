@@ -2,10 +2,10 @@
 #include <iostream>
 #include <string>
 
-
 #include "Entity.h"
-#include <Transform.h>
-#include <Sprite.h>
+#include "Transform.h"
+#include "Sprite.h"
+#include "BoundingBox.h"
 
 #include "ShaderProgram.h"
 #include "SpriteSystem.h"
@@ -103,11 +103,11 @@ SpriteSystem* Level::GetSpriteSystem()
     return sprite_system;
 }
 
-bool Level::GetButtonIsClicked(std::string button)
-{
-    //return mButtons[button].bIsClicked;
-    return false;
-}
+//bool Level::GetButtonIsClicked(std::string button)
+//{
+//    //return mButtons[button].bIsClicked;
+//    return false;
+//}
 
 void Level::CreateEntity()
 {
@@ -149,6 +149,15 @@ void Level::CreateEntity()
             temp.transform = entity->GetComponent<Transform>(id);
 
             entity->AddComponent<Sprite>(id, temp);
+        }
+
+        if (components.contains("bounding_box"))
+        {
+            auto& val = components["bounding_box"];
+            BoundingBox temp;
+            temp.b_is_trigger = val["is_trigger"];
+
+            entity->AddComponent<BoundingBox>(id, temp);
         }
     }
 }

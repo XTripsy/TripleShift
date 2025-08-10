@@ -24,7 +24,7 @@ public:
 
     Entity* GetEntity();
     SpriteSystem* GetSpriteSystem();
-    bool GetButtonIsClicked(std::string button);
+    //bool GetButtonIsClicked(std::string button);
 
 private:
     void CreateEntity();

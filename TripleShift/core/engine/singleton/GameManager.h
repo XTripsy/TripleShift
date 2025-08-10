@@ -19,6 +19,7 @@ public:
 	void CreateMainWindow(float x, float y);
 	GLFWwindow* GetWindow();
 	glm::vec2& GetSizeWindow();
+	glm::vec2& GetMousePosition();
 	void SetIsExit(bool value);
 	bool GetIsExit();
 
@@ -26,8 +27,9 @@ public:
 
 private:
 	GLFWwindow* window;
-	glm::vec2* v2Size_window;
-	bool bIsExit;
+	glm::vec2* size_window;
+	glm::vec2* mouse_position;
+	bool b_is_exit;
 
 	std::unique_ptr<GameState> game_state;
 

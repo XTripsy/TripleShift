@@ -6,6 +6,7 @@
 
 #include "Level.h"
 #include "TurnTimer.h"
+//#include "RayLine.h"
 #include "PlayerController.h"
 
 #include "GameManager.h"
@@ -35,15 +36,18 @@ GameplayState::GameplayState()
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::MoveLeft, this), GLFW_KEY_J, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&GameplayState::MoveRight, this), GLFW_KEY_L, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 
+	//InputManager::GetInstance().BindMouseFunction(std::bind(&GameplayState::OnMouseClick, this), GLFW_MOUSE_BUTTON_1, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+
 	level = new Level();
+	//ray_line = new RayLine(*level->GetEntity());
 
 	turn_timer = new TurnTimer();
 	turn_timer->SetEntity(level->GetEntity());
-	//turn_timer->SetDurationTimer(155.0f);
-	turn_timer->SetDurationTimer(15.0f);
+	turn_timer->SetDurationTimer(155.0f);
+	//turn_timer->SetDurationTimer(15.0f);
 	turn_timer->StartTimer();
 
-	player_controller = new PlayerController(level->GetEntity());
+	player_controller = new PlayerController(*level->GetEntity());
 }
 
 void GameplayState::InputPlayerOne()
@@ -76,64 +80,77 @@ void GameplayState::Timer()
 
 void GameplayState::Up()
 {
-	player_controller->ChangePosition(0, 1);
+	//player_controller->ChangePosition(0, 1);
 }
 
 void GameplayState::Down()
 {
-	player_controller->ChangePosition(0, -1);
+	//player_controller->ChangePosition(0, -1);
 }
 
 void GameplayState::Left()
 {
-	player_controller->ChangePosition(1, 0);
+	//player_controller->ChangePosition(1, 0);
 }
 
 void GameplayState::Right()
 {
-	player_controller->ChangePosition(-1, 0);
+	//player_controller->ChangePosition(-1, 0);
 }
 
 void GameplayState::SelectGaco()
 {
-	player_controller->SelectBoard();
+	//player_controller->SelectBoard();
 	level->GetSpriteSystem()->ReorderRender();
 }
 
 void GameplayState::MoveUp()
 {
-	level->GetEntity()->GetComponent<Transform>(104)->position.y += 0.01f;
+	level->GetEntity()->GetComponent<Transform>(200)->position.y += 0.01f;
 
-	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.x << std::endl;
-	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.y << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(200)->position.x << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(200)->position.y << std::endl;
 	std::cout << "----------------------------------------------" << std::endl;
 }
 
 void GameplayState::MoveDown()
 {
-	level->GetEntity()->GetComponent<Transform>(104)->position.y -= 0.01f;
+	level->GetEntity()->GetComponent<Transform>(200)->position.y -= 0.01f;
 
-	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.x << std::endl;
-	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.y << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(200)->position.x << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(200)->position.y << std::endl;
 	std::cout << "----------------------------------------------" << std::endl;
 }
 
 void GameplayState::MoveLeft()
 {
-	level->GetEntity()->GetComponent<Transform>(104)->position.x -= 0.01f;
+	level->GetEntity()->GetComponent<Transform>(200)->position.x -= 0.01f;
 
-	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.x << std::endl;
-	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.y << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(200)->position.x << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(200)->position.y << std::endl;
 	std::cout << "----------------------------------------------" << std::endl;
 }
 
 void GameplayState::MoveRight()
 {
-	level->GetEntity()->GetComponent<Transform>(104)->position.x += 0.01f;
+	level->GetEntity()->GetComponent<Transform>(200)->position.x += 0.01f;
 
-	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.x << std::endl;
-	std::cout << level->GetEntity()->GetComponent<Transform>(104)->position.y << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(200)->position.x << std::endl;
+	std::cout << level->GetEntity()->GetComponent<Transform>(200)->position.y << std::endl;
 	std::cout << "----------------------------------------------" << std::endl;
+}
+
+void GameplayState::OnMouseClick()
+{
+	//Entity* temp = ray_line->ShootRayLine();
+
+	/*for (int i = -1; i > -10; i--)
+	{
+		level->GetEntity()->GetComponent<Sprite>(i)->ChangeColor(glm::vec3(1, 1, 1));
+	}
+
+	int temp = ray_line->ShootRayLine();
+	level->GetEntity()->GetComponent<Sprite>(temp)->ChangeColor(glm::vec3(1.3f, 1.3f, 1.3f));*/
 }
 
 void GameplayState::iEnter()
@@ -151,12 +168,15 @@ void GameplayState::iEnter()
 	std::string info = (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne) ? "assets/UI/info wasd.png" : "assets/UI/info arrow.png";
 	level->GetEntity()->GetComponent<Sprite>(199)->ChangeTexture(info);
 
-	player_controller->ChangePosition(0, 0);
+	//player_controller->ChangePosition(0, 0);
 }
 
 void GameplayState::iUpdateLogic()
 {
 	Timer();
+
+	/*int temp = ray_line->ShootRayLine();
+	level->GetEntity()->GetComponent<Sprite>(temp)->ChangeColor(glm::vec3(1.3f, 1.3f, 1.3f));*/
 }
 
 void GameplayState::iUpdateRenderObject()
