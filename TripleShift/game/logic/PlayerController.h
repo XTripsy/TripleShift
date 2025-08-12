@@ -48,6 +48,7 @@ private:
 	static void CursorPositionCallback(GLFWwindow* window, double xpos, double ypos);
 	void MoveCursor();
 	void SelectEntity();
+	void CheckCollisionBoard();
 	bool PlaceGaco(int id);
 	bool MoveGaco(int id);
 
@@ -56,6 +57,7 @@ private:
 	RayLine* ray_line;
 
 	int id_entity_selected;
+	std::map<int, int> gaco_trackers;
 
 	/*glm::vec2 index = glm::vec2(1, 1);
 	glm::vec2 clamp_index_min = glm::vec2(0, 0);
