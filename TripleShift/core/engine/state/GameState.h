@@ -35,7 +35,7 @@ public:
 	void UpdateRenderUI();
 	void ChangeState(EGameState state);
 	state& GetCurrentState();
-	EGameState GetEnumState(ETrasition trasition);
+	EGameState& GetEnumState(ETrasition trasition);
 
 private:
 	std::map<EGameState, std::shared_ptr<state>> states;

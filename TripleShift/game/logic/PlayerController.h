@@ -1,9 +1,12 @@
 #ifndef PLAYERCONTROLLER_H
 #define PLAYERCONTROLLER_H
 
+#include <functional>
+
 #include "Entity.h"
 //#include "RayLine.h"
 
+enum class EGameState : int;
 class RayLine;
 struct GLFWwindow;
 
@@ -31,7 +34,7 @@ public:
 		ray_line = new RayLine(temp); 
 		glfwSetCursorPosCallback(GameManager::GetInstance().GetWindow(), CursorPositionCallback);
 	};*/
-	PlayerController(Entity& temp);
+	PlayerController(Entity& temp_entity, EGameState& temp_state);
 
 	~PlayerController() = default;
 
@@ -43,16 +46,23 @@ public:
 //public:
 //	void SelectBoard();
 //	void ChangePosition(int x, int y);
+public:
+	void SetFunctionUpdateState(std::function<void()> temp);
 
 private:
 	static void CursorPositionCallback(GLFWwindow* window, double xpos, double ypos);
+	void CloseGame();
 	void MoveCursor();
 	void SelectEntity();
 	void CheckCollisionBoard();
+	void UpdateCollisionGaco();
 	bool PlaceGaco(int id);
 	bool MoveGaco(int id);
 
 private:
+	std::function<void()> function_update_state;
+	EGameState& current_state;
+
 	Entity& entity;
 	RayLine* ray_line;
 

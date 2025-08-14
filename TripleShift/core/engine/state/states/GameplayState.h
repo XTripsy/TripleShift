@@ -17,6 +17,7 @@ private:
 	void InputPlayerOne();
 	void InputPlayerTwo();
 	void Timer();
+	void NextState();
 	void Up();
 	void Down();
 	void Left();

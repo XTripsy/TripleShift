@@ -183,16 +183,25 @@
 //	gaco_selected = GetGaco(target_layer);
 //}
 
-PlayerController::PlayerController(Entity& temp) : entity(temp)
+PlayerController::PlayerController(Entity& temp_entity, EGameState& temp_state) : 
+	entity(temp_entity), current_state(temp_state)
 {
-	ray_line = new RayLine(temp);
+	ray_line = new RayLine(temp_entity);
 
 	GLFWwindow* window = GameManager::GetInstance().GetWindow();
 	glfwSetWindowUserPointer(window, this);
 
 	glfwSetCursorPosCallback(GameManager::GetInstance().GetWindow(), CursorPositionCallback);
 
+	InputManager::GetInstance().BindKeyFunction(std::bind(&PlayerController::CloseGame, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindKeyFunction(std::bind(&PlayerController::CloseGame, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
 	InputManager::GetInstance().BindMouseFunction(std::bind(&PlayerController::SelectEntity, this), GLFW_MOUSE_BUTTON_1, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
+	InputManager::GetInstance().BindMouseFunction(std::bind(&PlayerController::SelectEntity, this), GLFW_MOUSE_BUTTON_1, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
+}
+
+void PlayerController::SetFunctionUpdateState(std::function<void()> temp)
+{
+	function_update_state = temp;
 }
 
 void PlayerController::CursorPositionCallback(GLFWwindow* window, double xpos, double ypos)
@@ -202,6 +211,12 @@ void PlayerController::CursorPositionCallback(GLFWwindow* window, double xpos, d
     if (!player) return;
 
     player->MoveCursor();
+}
+
+void PlayerController::CloseGame()
+{
+	GameManager::GetInstance().SetIsExit(true);
+	glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);
 }
 
 void PlayerController::MoveCursor()
@@ -274,11 +289,34 @@ void PlayerController::CheckCollisionBoard()
 	}
 }
 
+void PlayerController::UpdateCollisionGaco()
+{
+	for (int i = 1; i < 7; i++)
+	{
+		if (entity.GetComponent<Transform>(i)->scale == glm::zero<glm::vec3>()) continue;
+
+		entity.GetComponent<BoundingBox>(i)->b_is_trigger = false;
+	}
+
+	int start = (current_state == EGameState::eGameplayPlayerOne) ? 4 : 1;
+	int end = (current_state == EGameState::eGameplayPlayerOne) ? 7 : 4;
+
+	for (int i = start; i < end; i++)
+	{
+		if (entity.GetComponent<Transform>(i)->scale == glm::zero<glm::vec3>()) continue;
+
+		entity.GetComponent<BoundingBox>(i)->b_is_trigger = true;
+	}
+}
+
 bool PlayerController::PlaceGaco(int id)
 {
 	if (id >= 0) return false;
 
-	for (int i = 1; i < 7; i++)
+	int start = (current_state == EGameState::eGameplayPlayerOne)? 1 : 4;
+	int end = (current_state == EGameState::eGameplayPlayerOne)? 4 : 7;
+
+	for (int i = start; i < end; i++)
 	{
 		if (entity.GetComponent<Transform>(i)->scale != glm::zero<glm::vec3>()) continue;
 
@@ -294,6 +332,9 @@ bool PlayerController::PlaceGaco(int id)
 		gaco_trackers.insert(std::pair(i, id));
 
 		id_entity_selected = 0;
+
+		function_update_state();
+		UpdateCollisionGaco();
 
 		return true;
 	}
@@ -322,7 +363,9 @@ bool PlayerController::MoveGaco(int id)
 
 	id_entity_selected = 0;
 
+	function_update_state();
 	CheckCollisionBoard();
+	UpdateCollisionGaco();
 
 	return true;
 }

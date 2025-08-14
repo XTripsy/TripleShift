@@ -52,7 +52,7 @@ state& GameState::GetCurrentState()
 	return *current_state;
 }
 
-EGameState GameState::GetEnumState(ETrasition trasition)
+EGameState& GameState::GetEnumState(ETrasition trasition)
 {
 	switch (trasition)
 	{
