@@ -1,4 +1,3 @@
-#include <set>
 #include <algorithm>
 
 #include "Sprite.h"
@@ -188,6 +187,8 @@ PlayerController::PlayerController(Entity& temp_entity, EGameState& temp_state) 
 {
 	ray_line = new RayLine(temp_entity);
 
+	InsertPosibleGacoMove();
+
 	GLFWwindow* window = GameManager::GetInstance().GetWindow();
 	glfwSetWindowUserPointer(window, this);
 
@@ -217,6 +218,77 @@ void PlayerController::CloseGame()
 {
 	GameManager::GetInstance().SetIsExit(true);
 	glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);
+}
+
+void PlayerController::InsertPosibleGacoMove()
+{
+	std::set<int> temp_index_board;
+
+	temp_index_board.insert(-2);
+	temp_index_board.insert(-3);
+	temp_index_board.insert(-5);
+	posible_gaco_move.insert(std::pair(-1, temp_index_board));
+
+	temp_index_board.clear();
+	temp_index_board.insert(-1);
+	temp_index_board.insert(-3);
+	temp_index_board.insert(-4);
+	temp_index_board.insert(-5);
+	temp_index_board.insert(-7);
+	posible_gaco_move.insert(std::pair(-2, temp_index_board));
+
+	temp_index_board.clear();
+	temp_index_board.insert(-1);
+	temp_index_board.insert(-2);
+	temp_index_board.insert(-5);
+	temp_index_board.insert(-6);
+	temp_index_board.insert(-7);
+	posible_gaco_move.insert(std::pair(-3, temp_index_board));
+
+	temp_index_board.clear();
+	temp_index_board.insert(-2);
+	temp_index_board.insert(-5);
+	temp_index_board.insert(-7);
+	posible_gaco_move.insert(std::pair(-4, temp_index_board));
+
+	temp_index_board.clear();
+	temp_index_board.insert(-1);
+	temp_index_board.insert(-2);
+	temp_index_board.insert(-3);
+	temp_index_board.insert(-4);
+	temp_index_board.insert(-6);
+	temp_index_board.insert(-7);
+	temp_index_board.insert(-8);
+	temp_index_board.insert(-9);
+	posible_gaco_move.insert(std::pair(-5, temp_index_board));
+
+	temp_index_board.clear();
+	temp_index_board.insert(-3);
+	temp_index_board.insert(-5);
+	temp_index_board.insert(-8);
+	posible_gaco_move.insert(std::pair(-6, temp_index_board));
+
+	temp_index_board.clear();
+	temp_index_board.insert(-4);
+	temp_index_board.insert(-2);
+	temp_index_board.insert(-5);
+	temp_index_board.insert(-8);
+	temp_index_board.insert(-9);
+	posible_gaco_move.insert(std::pair(-7, temp_index_board));
+
+	temp_index_board.clear();
+	temp_index_board.insert(-3);
+	temp_index_board.insert(-5);
+	temp_index_board.insert(-6);
+	temp_index_board.insert(-7);
+	temp_index_board.insert(-9);
+	posible_gaco_move.insert(std::pair(-8, temp_index_board));
+
+	temp_index_board.clear();
+	temp_index_board.insert(-5);
+	temp_index_board.insert(-7);
+	temp_index_board.insert(-8);
+	posible_gaco_move.insert(std::pair(-9, temp_index_board));
 }
 
 void PlayerController::MoveCursor()
@@ -260,12 +332,20 @@ void PlayerController::SelectEntity()
 		id_entity_selected = temp;
 
 		entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(.75f, .75f, .75f));
+
+		if (id_entity_selected < 0) return;
+
+		CalculateMoveGaco();
 		
 		return;
 	}
 
 	if (id_entity_selected == temp && PlaceGaco(id_entity_selected)) return;
-	else if (id_entity_selected != temp && !PlaceGaco(id_entity_selected)) MoveGaco(temp);
+
+	CalculateMoveGaco();
+
+	if (id_entity_selected != temp && !PlaceGaco(id_entity_selected)) MoveGaco(temp);
+	else if (id_entity_selected == temp && !PlaceGaco(id_entity_selected)) CancelSelect();
 }
 
 void PlayerController::CheckCollisionBoard()
@@ -368,4 +448,21 @@ bool PlayerController::MoveGaco(int id)
 	UpdateCollisionGaco();
 
 	return true;
+}
+
+void PlayerController::CalculateMoveGaco()
+{
+	int id_board = gaco_trackers[id_entity_selected];
+
+	for (int i = -1; i > -10; i--)
+	{
+		if (!posible_gaco_move[id_board].contains(i) && !entity.GetComponent<BoundingBox>(i)->b_is_trigger) entity.GetComponent<BoundingBox>(i)->b_is_trigger = true;
+	}
+}
+
+void PlayerController::CancelSelect()
+{
+	entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(1, 1, 1));
+
+	id_entity_selected = 0;
 }

@@ -1,6 +1,7 @@
 #ifndef PLAYERCONTROLLER_H
 #define PLAYERCONTROLLER_H
 
+#include <set>
 #include <functional>
 
 #include "Entity.h"
@@ -52,12 +53,15 @@ public:
 private:
 	static void CursorPositionCallback(GLFWwindow* window, double xpos, double ypos);
 	void CloseGame();
+	void InsertPosibleGacoMove();
 	void MoveCursor();
 	void SelectEntity();
 	void CheckCollisionBoard();
 	void UpdateCollisionGaco();
 	bool PlaceGaco(int id);
 	bool MoveGaco(int id);
+	void CalculateMoveGaco();
+	void CancelSelect();
 
 private:
 	std::function<void()> function_update_state;
@@ -68,6 +72,7 @@ private:
 
 	int id_entity_selected;
 	std::map<int, int> gaco_trackers;
+	std::map<int, std::set<int>> posible_gaco_move;
 
 	/*glm::vec2 index = glm::vec2(1, 1);
 	glm::vec2 clamp_index_min = glm::vec2(0, 0);
