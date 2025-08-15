@@ -225,8 +225,6 @@ void PlayerController::UpdateCollisionGaco()
 
 bool PlayerController::PlaceGaco(int id)
 {
-	CheckWinCondition();
-
 	if (id >= 0) return false;
 
 	int start = (current_state == EGameState::eGameplayPlayerOne)? 1 : 4;
@@ -245,7 +243,6 @@ bool PlayerController::PlaceGaco(int id)
 
 		entity.GetComponent<Sprite>(id)->ChangeColor(glm::vec3(1, 1, 1));
 
-		//gaco_trackers.insert(std::pair(i, id));
 		gaco_trackers[i] = id;
 
 		id_entity_selected = 0;
@@ -253,6 +250,7 @@ bool PlayerController::PlaceGaco(int id)
 		function_update_state();
 		UpdateCollisionGaco();
 
+		CheckWinCondition();
 		return true;
 	}
 
@@ -283,6 +281,8 @@ bool PlayerController::MoveGaco(int id)
 	function_update_state();
 	CheckCollisionBoard();
 	UpdateCollisionGaco();
+
+	CheckWinCondition();
 
 	return true;
 }
@@ -328,7 +328,6 @@ void PlayerController::CheckWinCondition()
 		int pos3 = combination[2];
 
 		int temp = board_state[pos1];
-
 		if (temp == 0) continue;
 
 		if (board_state[pos2] != temp || board_state[pos3] != temp) continue;
