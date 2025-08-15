@@ -3,6 +3,7 @@
 
 #include "state.h"
 
+class GLFWcursor;
 class PlayerController;
 class TurnTimer;
 class RayLine;
@@ -14,27 +15,16 @@ public:
 	~GameplayState() = default;
 
 private:
-	void InputPlayerOne();
-	void InputPlayerTwo();
 	void Timer();
 	void NextState();
-	void Up();
-	void Down();
-	void Left();
-	void Right();
 	void SelectGaco();
 
-	void MoveUp();
-	void MoveDown();
-	void MoveLeft();
-	void MoveRight();
-
-	void OnMouseClick();
-
 private:
+	GLFWcursor* cursor_player_1;
+	GLFWcursor* cursor_player_2;
+
 	PlayerController* player_controller;
 	TurnTimer* turn_timer;
-	//RayLine* ray_line;
 
 public:
 	virtual void iEnter() override;

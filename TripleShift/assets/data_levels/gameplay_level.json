@@ -116,29 +116,6 @@
             }
         },
 
-        "input_info": {
-            "id": 199,
-            "layer": 100,
-
-            "shaders": {
-                "vertex": "core/graphics_pipeline/shaders/object.vert",
-                "fragment": "core/graphics_pipeline/shaders/object.frag"
-            },
-
-            "components": {
-                "transform": {
-                    "position": [ 0, -0.75, -1.5 ],
-                    "rotation": [ 0 ],
-                    "scale": [ 0.3, 0.2, 0 ]
-                },
-
-                "sprite": {
-                    "image": [ "assets/UI/info wasd.png" ],
-                    "color": [ 1, 1, 1 ]
-                }
-            }
-        },
-
         "wadah_gaco_player1_1": {
             "id": 103,
             "layer": 99,

@@ -1849,34 +1849,10 @@
     <Image Include="assets\VFX\explosion.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\tempat gaco kanan.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\UI\tempat gaco kiri.png">
-      <Filter>Resource Files</Filter>
-    </Image>
     <Image Include="assets\UI\window base tanpa pivot.png">
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="assets\UI\window base.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\UI\angka romawi kanan 1.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\UI\angka romawi kanan 2.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\UI\angka romawi kanan 3.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\UI\angka romawi kiri 1.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\UI\angka romawi kiri 2.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\UI\angka romawi kiri 3.png">
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="assets\UI\kardus gaco x.png">
@@ -1885,16 +1861,16 @@
     <Image Include="assets\UI\kardus gaco o.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\info arrow.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\UI\info wasd.png">
-      <Filter>Resource Files</Filter>
-    </Image>
     <Image Include="assets\UI\stopwatch.png">
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="assets\UI\scoreboard.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\player 1 cursor.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\player 2 cursor.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

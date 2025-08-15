@@ -8,180 +8,6 @@
 
 #include "PlayerController.h"
 
-//int PlayerController::GetGaco(int layer)
-//{
-//	for (int i = 1; i < 7; i++)
-//	{
-//		if (entity.GetComponent<Sprite>(i)->layer == layer)
-//			return i;
-//	}
-//
-//	return 0;
-//}
-//
-//void PlayerController::WinLoseCondition()
-//{
-//	int player = 0;
-//
-//	for (int i = 0; i < 3; i++)
-//	{
-//		for (int j = 0; j < 3; j++)
-//		{
-//			int id = GetGaco(id_matrix[i][j].layer-1);
-//			if (id > 0)
-//			{
-//				if (id >= 1 && id <= 3)
-//					gaco_condition_matrix[i][j] = 1;
-//				else if (id >= 4 && id <= 6)
-//					gaco_condition_matrix[i][j] = 2;
-//				else
-//					gaco_condition_matrix[i][j] = 0;
-//			}
-//		}
-//	}
-//
-//	for (int i = 1; i < 3; i++)
-//	{
-//		for (int j = 0; j < 3; j++)
-//		{
-//			if (gaco_condition_matrix[j][0] == i && gaco_condition_matrix[j][1] == i && gaco_condition_matrix[j][2] == i)
-//				player = i;
-//
-//			if (gaco_condition_matrix[0][j] == i && gaco_condition_matrix[1][j] == i && gaco_condition_matrix[2][j] == i)
-//				player = i;
-//		}
-//
-//		if (gaco_condition_matrix[0][0] == i && gaco_condition_matrix[1][1] == i && gaco_condition_matrix[2][2] == i)
-//			player = i;
-//	
-//		if (gaco_condition_matrix[0][2] == i && gaco_condition_matrix[1][1] == i && gaco_condition_matrix[2][0] == i)
-//			player = i;
-//	}
-//
-//	switch (player)
-//	{
-//	case 1:
-//		std::cout << "PLAYER 1 MENANG" << std::endl;
-//		break;
-//	case 2:
-//		std::cout << "PLAYER 2 MENANG" << std::endl;
-//		break;
-//	default:
-//		break;
-//	}
-//}
-//
-//void PlayerController::ChangePosition(int x, int y)
-//{
-//	glm::vec2 next = index + glm::vec2(x, y);
-//
-//	if (next.x < clamp_index_min.x || next.x > clamp_index_max.x ||
-//		next.y < clamp_index_min.y || next.y > clamp_index_max.y)
-//		return;
-//
-//	index = next;
-//
-//	for (int i = -1; i > -10; i--)
-//	{
-//		entity.GetComponent<Sprite>(i)->ChangeColor(glm::vec3(1, 1, 1));
-//	}
-//
-//	int index_id = id_matrix[(int)index.x][(int)index.y].id;
-//	entity.GetComponent<Sprite>(index_id)->ChangeColor(glm::vec3(1.3f, 1.3f, 1.3f));
-//
-//	if (bIsPlacement)
-//	{
-//		gaco_selected = 0;
-//		target_layer = 0;
-//		bIsPlacement = false;
-//	}
-//}
-//
-//void PlayerController::SelectBoard()
-//{
-//	int index_layer = id_matrix[(int)index.x][(int)index.y].layer;
-//	target_layer = index_layer - 1;
-//
-//	if (gaco_selected > 0 && target_layer > 0)
-//	{
-//		if (entity.GetComponent<Sprite>(GetGaco(target_layer)) && !bIsPlacement)
-//		{
-//			gaco_selected = 0;
-//			target_layer = 0;
-//			clamp_index_min = glm::vec2(0, 0);
-//			clamp_index_max = glm::vec2(2, 2);
-//			return;
-//		}
-//
-//		entity.GetComponent<Transform>(gaco_selected)->position = gaco_matrix[(int)index.x][(int)index.y].normal;
-//		entity.GetComponent<Transform>(gaco_selected)->scale = glm::vec3(0.1f, 0.1f, 0);
-//		entity.GetComponent<Sprite>(gaco_selected)->layer = target_layer;
-//
-//		WinLoseCondition();
-//		gaco_selected = 0;
-//		target_layer = 0;
-//		clamp_index_min = glm::vec2(0, 0);
-//		clamp_index_max = glm::vec2(2, 2);
-//
-//		EGameState next_state = (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne) ? EGameState::eGameplayPlayerTwo : EGameState::eGameplayPlayerOne;
-//		GameManager::GetInstance().GetGameState().ChangeState(next_state);
-//
-//		return;
-//	}
-//
-//	switch (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent))
-//	{
-//	case EGameState::eGameplayPlayerOne:
-//		SelectGaco(1, 3);
-//		break;
-//	case EGameState::eGameplayPlayerTwo:
-//		SelectGaco(4, 6);
-//		break;
-//	}
-//}
-//
-//void PlayerController::SelectGaco(int min, int max)
-//{
-//	int index_layer = id_matrix[(int)index.x][(int)index.y].layer;
-//	int id = GetGaco(index_layer - 1);
-//
-//	if (!(id >= min && id <= max))
-//	{
-//		for (int i = min; i <= max; i++)
-//		{
-//			if (entity.GetComponent<Transform>(i)->scale == glm::vec3(0, 0, 0))
-//			{
-//				entity.GetComponent<Transform>(102 + i)->scale = glm::zero<glm::vec3>();
-//
-//				if (i == 3)
-//					entity.GetComponent<Transform>(101)->scale = glm::zero<glm::vec3>();
-//
-//				if (i == 6)
-//					entity.GetComponent<Transform>(102)->scale = glm::zero<glm::vec3>();
-//
-//				bIsPlacement = true;
-//				gaco_selected = i;
-//				return;
-//			}
-//		}
-//
-//		return;
-//	}
-//
-//	bIsPlacement = false;
-//
-//	clamp_index_min = glm::vec2(index.x - 1, index.y - 1);
-//	clamp_index_max = glm::vec2(index.x + 1, index.y + 1);
-//
-//	clamp_index_min.x = std::clamp(clamp_index_min.x, 0.0f, 2.0f);
-//	clamp_index_min.y = std::clamp(clamp_index_min.y, 0.0f, 2.0f);
-//
-//	clamp_index_max.x = std::clamp(clamp_index_max.x, 0.0f, 2.0f);
-//	clamp_index_max.y = std::clamp(clamp_index_max.y, 0.0f, 2.0f);
-//
-//	gaco_selected = GetGaco(target_layer);
-//}
-
 PlayerController::PlayerController(Entity& temp_entity, EGameState& temp_state) : 
 	entity(temp_entity), current_state(temp_state)
 {
@@ -291,6 +117,14 @@ void PlayerController::InsertPosibleGacoMove()
 	posible_gaco_move.insert(std::pair(-9, temp_index_board));
 }
 
+void PlayerController::InsertGacoTrackers()
+{
+	for (int i = 1; i < 7; i++)
+	{
+		gaco_trackers.insert(std::pair(i, 0));
+	}
+}
+
 void PlayerController::MoveCursor()
 {
 	for (int i = -1; i > -10; i--)
@@ -391,6 +225,8 @@ void PlayerController::UpdateCollisionGaco()
 
 bool PlayerController::PlaceGaco(int id)
 {
+	CheckWinCondition();
+
 	if (id >= 0) return false;
 
 	int start = (current_state == EGameState::eGameplayPlayerOne)? 1 : 4;
@@ -409,7 +245,8 @@ bool PlayerController::PlaceGaco(int id)
 
 		entity.GetComponent<Sprite>(id)->ChangeColor(glm::vec3(1, 1, 1));
 
-		gaco_trackers.insert(std::pair(i, id));
+		//gaco_trackers.insert(std::pair(i, id));
+		gaco_trackers[i] = id;
 
 		id_entity_selected = 0;
 
@@ -465,4 +302,38 @@ void PlayerController::CancelSelect()
 	entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(1, 1, 1));
 
 	id_entity_selected = 0;
+}
+
+void PlayerController::CheckWinCondition()
+{
+	std::map<int, int> board_state;
+
+	for (const auto& pair : gaco_trackers)
+	{
+		int gaco_id = pair.first;
+		int board_id = pair.second;
+
+		int player_id = 0;
+
+		if (gaco_id >= 1 && gaco_id <= 3) player_id = 1;
+		else if (gaco_id >= 4 && gaco_id <= 6) player_id = 2;
+
+		board_state[board_id] = player_id;
+	}
+
+	for (const auto& combination : winning_combinations)
+	{
+		int pos1 = combination[0];
+		int pos2 = combination[1];
+		int pos3 = combination[2];
+
+		int temp = board_state[pos1];
+
+		if (temp == 0) continue;
+
+		if (board_state[pos2] != temp || board_state[pos3] != temp) continue;
+
+		std::string temp_s = (temp == 1) ? "player 1 menang" : "player 2 menang";
+		std::cout << temp_s << std::endl;
+	}
 }
