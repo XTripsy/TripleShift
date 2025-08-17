@@ -11,9 +11,13 @@
 PlayerController::PlayerController(Entity& temp_entity, EGameState& temp_state) : 
 	entity(temp_entity), current_state(temp_state)
 {
+	current_select_state = ESelectState::eNone;
+
 	ray_line = new RayLine(temp_entity);
 
 	InsertPosibleGacoMove();
+	InsertGacoTrackers();
+	InsertWadahGaco();
 
 	GLFWwindow* window = GameManager::GetInstance().GetWindow();
 	glfwSetWindowUserPointer(window, this);
@@ -29,6 +33,24 @@ PlayerController::PlayerController(Entity& temp_entity, EGameState& temp_state) 
 void PlayerController::SetFunctionUpdateState(std::function<void()> temp)
 {
 	function_update_state = temp;
+}
+
+void PlayerController::ResetSelect()
+{
+	if (id_entity_selected != 0)
+	{
+		Sprite* sprite = entity.GetComponent<Sprite>(id_entity_selected);
+		if (sprite) sprite->ChangeColor(glm::vec3(1.0f, 1.0f, 1.0f));
+	}
+
+	if (id_last != 0)
+	{
+		Sprite* old_sprite = entity.GetComponent<Sprite>(id_last);
+		if (old_sprite) old_sprite->ChangeColor(glm::vec3(1.0f, 1.0f, 1.0f));
+	}
+
+	id_entity_selected = 0;
+	id_last = 0;
 }
 
 void PlayerController::CursorPositionCallback(GLFWwindow* window, double xpos, double ypos)
@@ -127,59 +149,158 @@ void PlayerController::InsertGacoTrackers()
 
 void PlayerController::MoveCursor()
 {
-	for (int i = -1; i > -10; i--)
-	{
-		if (id_entity_selected == i) continue;
+	int current_id = ray_line->ShootRayLine();
 
-		entity.GetComponent<Sprite>(i)->ChangeColor(glm::vec3(1, 1, 1));
+	if (current_id == id_last) return;
+
+	if (current_id != 0)
+	{
+		if (current_id == id_entity_selected) return;
+
+		Sprite* new_sprite = entity.GetComponent<Sprite>(current_id);
+		if (new_sprite) new_sprite->ChangeColor(glm::vec3(1.3f, 1.3f, 1.3f));
 	}
 
-	for (int i = 1; i < 7; i++)
+	if (id_last != 0)
 	{
-		if (id_entity_selected == i) continue;
-
-		entity.GetComponent<Sprite>(i)->ChangeColor(glm::vec3(1, 1, 1));
+		Sprite* old_sprite = entity.GetComponent<Sprite>(id_last);
+		if (old_sprite) old_sprite->ChangeColor(glm::vec3(1.0f, 1.0f, 1.0f));
 	}
 
-	int temp = ray_line->ShootRayLine();
+	id_last = current_id;
 
-	if (temp == 0) return;
+	if (current_select_state != ESelectState::eSelect) return;
 
-	if (id_entity_selected == temp && id_entity_selected != 0)
-	{
-		entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(.85f, .85f, .85f));
-		return;
-	}
+	glm::vec3 color = (current_id == id_entity_selected)? glm::vec3(.85f, .85f, .85f) : glm::vec3(.75f, .75f, .75f);
 
-	if (id_entity_selected != temp && id_entity_selected != 0)
-		entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(.75f, .75f, .75f));
-
-	entity.GetComponent<Sprite>(temp)->ChangeColor(glm::vec3(1.3f, 1.3f, 1.3f));
+	entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(color);
 }
 
 void PlayerController::SelectEntity()
 {
 	int temp = ray_line->ShootRayLine();
 
-	if (id_entity_selected == 0)
-	{
-		id_entity_selected = temp;
+	if (temp == 0) return;
 
+	if (current_select_state == ESelectState::eNone)
+	{
+		if (!entity.GetComponent<Sprite>(temp)) return;
+
+		current_select_state = ESelectState::eSelect;
+
+		id_entity_selected = temp;
 		entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(.75f, .75f, .75f));
 
 		if (id_entity_selected < 0) return;
 
 		CalculateMoveGaco();
-		
+
 		return;
 	}
 
-	if (id_entity_selected == temp && PlaceGaco(id_entity_selected)) return;
+	current_select_state = (IsPlaceingGaco())? ESelectState::ePlacingGaco : ESelectState::eMoveGaco;
 
-	CalculateMoveGaco();
+	switch (current_select_state)
+	{
+	case ESelectState::ePlacingGaco:
+		PlaceingGaco(temp);
+		break;
+	case ESelectState::eMoveGaco:
+		MoveGaco(temp);
+		break;
+	default:
+		break;
+	}
+}
 
-	if (id_entity_selected != temp && !PlaceGaco(id_entity_selected)) MoveGaco(temp);
-	else if (id_entity_selected == temp && !PlaceGaco(id_entity_selected)) CancelSelect();
+bool PlayerController::IsPlaceingGaco()
+{
+	if (id_entity_selected > 0) return false;
+
+	for (auto& temp : gaco_trackers)
+	{
+		if (temp.second == 0)
+		{
+			return true;
+			break;
+		}
+	}
+
+	return false;
+}
+
+void PlayerController::PlaceingGaco(int id)
+{
+	if (id_entity_selected != id)
+	{
+		CancelSelect();
+		return;
+	}
+
+	int start = (current_state == EGameState::eGameplayPlayerOne)? 1 : 4;
+	int end = (current_state == EGameState::eGameplayPlayerOne)? 4 : 7;
+
+	for (int i = start; i < end; i++)
+	{
+		if (entity.GetComponent<Transform>(i)->scale != glm::zero<glm::vec3>()) continue;
+		SetPositionGaco(i);
+		break;
+	}
+}
+
+void PlayerController::MoveGaco(int id)
+{
+	if (id >= id_entity_selected)
+	{
+		CancelSelect();
+		return;
+	}
+
+	SetPositionGaco(id);
+}
+
+void PlayerController::SetPositionGaco(int id)
+{
+	int board_id = 0;
+	int gaco_id = 0;
+	gaco_id = (current_select_state == ESelectState::eMoveGaco) ? id_entity_selected : id;
+	board_id = (current_select_state == ESelectState::eMoveGaco)? id : id_entity_selected;
+
+	entity.GetComponent<BoundingBox>(board_id)->b_is_trigger = true;
+
+	entity.GetComponent<Transform>(gaco_id)->position = entity.GetComponent<Transform>(board_id)->position;
+	entity.GetComponent<Transform>(gaco_id)->position.y += .07f;
+	entity.GetComponent<Transform>(gaco_id)->position.z = -1.45f;
+	if (current_select_state == ESelectState::ePlacingGaco) entity.GetComponent<Transform>(gaco_id)->scale = glm::vec3(.1f, .1f, .1f);
+
+	entity.GetComponent<Sprite>(gaco_id)->ChangeColor(glm::vec3(1, 1, 1));
+	entity.GetComponent<Sprite>(gaco_id)->layer = entity.GetComponent<Sprite>(board_id)->layer - 1;
+
+	gaco_trackers[gaco_id] = board_id;
+	CancelSelect();
+
+	function_update_state();
+	CheckCollisionBoard();
+	UpdateCollisionGaco();
+	CheckWinCondition();
+}
+
+void PlayerController::CalculateMoveGaco()
+{
+	int id_board = gaco_trackers[id_entity_selected];
+
+	for (int i = -1; i > -10; i--)
+	{
+		if (!posible_gaco_move[id_board].contains(i) && !entity.GetComponent<BoundingBox>(i)->b_is_trigger) entity.GetComponent<BoundingBox>(i)->b_is_trigger = true;
+	}
+}
+
+void PlayerController::CancelSelect()
+{
+	current_select_state = ESelectState::eNone;
+	entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(1, 1, 1));
+	ResetSelect();
+	CheckCollisionBoard();
 }
 
 void PlayerController::CheckCollisionBoard()
@@ -223,87 +344,6 @@ void PlayerController::UpdateCollisionGaco()
 	}
 }
 
-bool PlayerController::PlaceGaco(int id)
-{
-	if (id >= 0) return false;
-
-	int start = (current_state == EGameState::eGameplayPlayerOne)? 1 : 4;
-	int end = (current_state == EGameState::eGameplayPlayerOne)? 4 : 7;
-
-	for (int i = start; i < end; i++)
-	{
-		if (entity.GetComponent<Transform>(i)->scale != glm::zero<glm::vec3>()) continue;
-
-		entity.GetComponent<Transform>(i)->scale = glm::vec3(.1f, .1f, .1f);
-		entity.GetComponent<Transform>(i)->position = entity.GetComponent<Transform>(id)->position;
-		entity.GetComponent<Transform>(i)->position.y += .07f;
-		entity.GetComponent<Transform>(i)->position.z = -1.45f;
-
-		entity.GetComponent<BoundingBox>(id)->b_is_trigger = true;
-
-		entity.GetComponent<Sprite>(id)->ChangeColor(glm::vec3(1, 1, 1));
-
-		gaco_trackers[i] = id;
-
-		id_entity_selected = 0;
-
-		function_update_state();
-		UpdateCollisionGaco();
-
-		CheckWinCondition();
-		return true;
-	}
-
-	return false;
-}
-
-bool PlayerController::MoveGaco(int id)
-{
-	if (id >= 0)
-	{
-		entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(1, 1, 1));
-		id_entity_selected = 0;
-		return false;
-	}
-
-	entity.GetComponent<Transform>(id_entity_selected)->position = entity.GetComponent<Transform>(id)->position;
-	entity.GetComponent<Transform>(id_entity_selected)->position.y += .07f;
-	entity.GetComponent<Transform>(id_entity_selected)->position.z = -1.45f;
-
-	gaco_trackers[id_entity_selected] = id;
-
-	entity.GetComponent<BoundingBox>(id)->b_is_trigger = true;
-
-	entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(1, 1, 1));
-
-	id_entity_selected = 0;
-
-	function_update_state();
-	CheckCollisionBoard();
-	UpdateCollisionGaco();
-
-	CheckWinCondition();
-
-	return true;
-}
-
-void PlayerController::CalculateMoveGaco()
-{
-	int id_board = gaco_trackers[id_entity_selected];
-
-	for (int i = -1; i > -10; i--)
-	{
-		if (!posible_gaco_move[id_board].contains(i) && !entity.GetComponent<BoundingBox>(i)->b_is_trigger) entity.GetComponent<BoundingBox>(i)->b_is_trigger = true;
-	}
-}
-
-void PlayerController::CancelSelect()
-{
-	entity.GetComponent<Sprite>(id_entity_selected)->ChangeColor(glm::vec3(1, 1, 1));
-
-	id_entity_selected = 0;
-}
-
 void PlayerController::CheckWinCondition()
 {
 	std::map<int, int> board_state;
@@ -335,4 +375,50 @@ void PlayerController::CheckWinCondition()
 		std::string temp_s = (temp == 1) ? "player 1 menang" : "player 2 menang";
 		std::cout << temp_s << std::endl;
 	}
+}
+
+void PlayerController::InsertWadahGaco()
+{
+	wadah_gaco.insert(std::pair(1, 103));
+	wadah_gaco.insert(std::pair(2, 104));
+	wadah_gaco.insert(std::pair(3, 105));
+
+	wadah_gaco.insert(std::pair(4, 106));
+	wadah_gaco.insert(std::pair(5, 107));
+	wadah_gaco.insert(std::pair(6, 108));
+}
+
+void PlayerController::UpdateWadahGaco()
+{
+	for (auto& temp : gaco_trackers)
+	{
+		if (temp.second == 0)
+		{
+			int id = wadah_gaco[temp.first];
+			entity.GetComponent<Transform>(id)->scale = glm::vec3(.25f, .175f, 0.0f);
+			continue;
+		}
+
+		int id = wadah_gaco[temp.first];
+		entity.GetComponent<Transform>(id)->scale = glm::zero<glm::vec3>();
+	}
+
+	UpdateWindowWadahGaco();
+}
+
+void PlayerController::UpdateWindowWadahGaco()
+{
+	std::set<int> player_1;
+	std::set<int> player_2;
+
+	player_1.insert(gaco_trackers[1]);
+	player_1.insert(gaco_trackers[2]);
+	player_1.insert(gaco_trackers[3]);
+
+	player_2.insert(gaco_trackers[4]);
+	player_2.insert(gaco_trackers[5]);
+	player_2.insert(gaco_trackers[6]);
+
+	entity.GetComponent<Transform>(101)->scale = (player_1.contains(0))? glm::vec3(.55f, .55f, 0.0f) : glm::zero<glm::vec3>();
+	entity.GetComponent<Transform>(102)->scale = (player_2.contains(0))? glm::vec3(.55f, .55f, 0.0f) : glm::zero<glm::vec3>();
 }

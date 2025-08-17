@@ -1828,49 +1828,61 @@
     <Library Include="libraries\lib\glfw3.lib" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="assets\board\kayu v2.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\board\bomb box.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\board\box.png">
+    <Image Include="assets\board\Box.png">
       <Filter>Resource Files</Filter>
     </Image>
     <Image Include="assets\obstacles\books.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\player\Gaco O.png">
-      <Filter>Resource Files</Filter>
-    </Image>
-    <Image Include="assets\player\Gaco X.png">
-      <Filter>Resource Files</Filter>
-    </Image>
     <Image Include="assets\VFX\explosion.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\window base tanpa pivot.png">
+    <Image Include="assets\player\O_Aktif.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\window base.png">
+    <Image Include="assets\player\X_Aktif.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\kardus gaco x.png">
+    <Image Include="assets\player\Gaco_X_Tanpa_Bayangan.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\kardus gaco o.png">
+    <Image Include="assets\player\Gaco_O.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\stopwatch.png">
+    <Image Include="assets\player\Gaco_O_Tanpa_Bayangan.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\scoreboard.png">
+    <Image Include="assets\player\Gaco_X.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\player 1 cursor.png">
+    <Image Include="assets\board\Kayu_V2.png">
       <Filter>Resource Files</Filter>
     </Image>
-    <Image Include="assets\UI\player 2 cursor.png">
+    <Image Include="assets\board\Bomb_Box.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\Kardus_Gaco_O.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\Kardus_Gaco_X.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\Player_1_Cursor.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\Player_2_Cursor.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\Window_Base.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\Window_Base_Tanpa_Pivot.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\Scoreboard.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="assets\UI\Stopwatch.png">
       <Filter>Resource Files</Filter>
     </Image>
   </ItemGroup>

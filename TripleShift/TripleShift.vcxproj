@@ -770,20 +770,24 @@
     <Library Include="libraries\lib\glfw3.lib" />
   </ItemGroup>
   <ItemGroup>
-    <Image Include="assets\board\bomb box.png" />
-    <Image Include="assets\board\box.png" />
-    <Image Include="assets\board\kayu v2.png" />
+    <Image Include="assets\board\Bomb_Box.png" />
+    <Image Include="assets\board\Box.png" />
+    <Image Include="assets\board\Kayu_V2.png" />
     <Image Include="assets\obstacles\books.png" />
-    <Image Include="assets\player\Gaco O.png" />
-    <Image Include="assets\player\Gaco X.png" />
-    <Image Include="assets\UI\kardus gaco o.png" />
-    <Image Include="assets\UI\kardus gaco x.png" />
-    <Image Include="assets\UI\player 1 cursor.png" />
-    <Image Include="assets\UI\player 2 cursor.png" />
-    <Image Include="assets\UI\scoreboard.png" />
-    <Image Include="assets\UI\stopwatch.png" />
-    <Image Include="assets\UI\window base tanpa pivot.png" />
-    <Image Include="assets\UI\window base.png" />
+    <Image Include="assets\player\Gaco_O.png" />
+    <Image Include="assets\player\Gaco_O_Tanpa_Bayangan.png" />
+    <Image Include="assets\player\Gaco_X.png" />
+    <Image Include="assets\player\Gaco_X_Tanpa_Bayangan.png" />
+    <Image Include="assets\player\O_Aktif.png" />
+    <Image Include="assets\player\X_Aktif.png" />
+    <Image Include="assets\UI\Kardus_Gaco_O.png" />
+    <Image Include="assets\UI\Kardus_Gaco_X.png" />
+    <Image Include="assets\UI\Player_1_Cursor.png" />
+    <Image Include="assets\UI\Player_2_Cursor.png" />
+    <Image Include="assets\UI\Stopwatch.png" />
+    <Image Include="assets\UI\Scoreboard.png" />
+    <Image Include="assets\UI\Window_Base.png" />
+    <Image Include="assets\UI\Window_Base_Tanpa_Pivot.png" />
     <Image Include="assets\VFX\explosion.png" />
   </ItemGroup>
   <ItemGroup>

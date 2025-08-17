@@ -21,7 +21,7 @@ GameplayState::GameplayState()
     int width, height, channels;
     GLFWimage image;
 
-    cursorPath = "assets/UI/player 1 cursor.png";
+    cursorPath = "assets/UI/Player_1_Cursor.png";
 
     unsigned char* pixels = stbi_load(cursorPath, &width, &height, &channels, 4);
     image.width = width;
@@ -32,7 +32,7 @@ GameplayState::GameplayState()
 
     stbi_image_free(pixels);
 
-    cursorPath = "assets/UI/player 2 cursor.png";
+    cursorPath = "assets/UI/Player_2_Cursor.png";
 
     pixels = stbi_load(cursorPath, &width, &height, &channels, 4);
     image.width = width;
@@ -69,9 +69,27 @@ void GameplayState::NextState()
 	turn_timer->StartTimer();
 }
 
-void GameplayState::SelectGaco()
+void GameplayState::ChangeGacoVisual()
 {
-	level->GetSpriteSystem()->ReorderRender();
+	bool condition = (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne);
+	int start = (condition) ? 4 : 1;
+	int end = (condition) ? 7 : 4;
+	std::string path = (condition) ? "assets/player/Gaco_O.png" : "assets/player/Gaco_X.png";
+
+	for (int i = 1; i < 7; i++)
+	{
+		if (level->GetEntity()->GetComponent<Transform>(i)->scale == glm::zero<glm::vec3>()) continue;
+
+		if (i < 4) level->GetEntity()->GetComponent<Sprite>(i)->ChangeTexture("assets/player/X_Aktif.png");
+		if (i > 3) level->GetEntity()->GetComponent<Sprite>(i)->ChangeTexture("assets/player/O_Aktif.png");
+	}
+
+	for (int i = start; i < end; i++)
+	{
+		if (level->GetEntity()->GetComponent<Transform>(i)->scale == glm::zero<glm::vec3>()) continue;
+
+		level->GetEntity()->GetComponent<Sprite>(i)->ChangeTexture(path);
+	}
 }
 
 void GameplayState::iEnter()
@@ -86,6 +104,10 @@ void GameplayState::iEnter()
 	glfwSetCursor(GameManager::GetInstance().GetWindow(),
 		(GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent) == EGameState::eGameplayPlayerOne) ?
 		cursor_player_1 : cursor_player_2);
+
+	level->GetSpriteSystem()->ReorderRender();
+	player_controller->ResetSelect();
+	//ChangeGacoVisual();
 }
 
 void GameplayState::iUpdateLogic()

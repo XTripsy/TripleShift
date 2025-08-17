@@ -17,7 +17,7 @@ public:
 private:
 	void Timer();
 	void NextState();
-	void SelectGaco();
+	void ChangeGacoVisual();
 
 private:
 	GLFWcursor* cursor_player_1;
