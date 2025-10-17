@@ -4,28 +4,46 @@
     },
 
     "UI": {
+        "title": {
+            "id": 0,
 
-        "textblock": {
-            "title": {
-                "label": "Pause",
-                "size": 2
+            "components": {
+                "transform": {
+                    "position": [ 350, 0 ],
+                    "scale": [ 5, 5 ]
+                },
+
+                "textblock": {
+                    "label": "pause"
+                }
             }
         },
+        "resume": {
+            "id": 1,
 
-        "button": {
-            "play": {
-                "label": "resume",
-                "size": [ 150, 20 ]
-            },
+            "components": {
+                "transform": {
+                    "position": [ 425, 200 ],
+                    "scale": [ 100, 40 ]
+                },
 
-            "settings": {
-                "label": "settings",
-                "size": [ 150, 20 ]
-            },
+                "button": {
+                    "label": "resume"
+                }
+            }
+        },
+        "main menu": {
+            "id": 2,
 
-            "exit": {
-                "label": "main menu",
-                "size": [ 150, 20 ]
+            "components": {
+                "transform": {
+                    "position": [ 425, 250 ],
+                    "scale": [ 100, 40 ]
+                },
+
+                "button": {
+                    "label": "main menu"
+                }
             }
         }
     }

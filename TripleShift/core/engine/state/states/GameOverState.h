@@ -9,9 +9,6 @@ public:
 	GameOverState();
 	~GameOverState() = default;
 
-private:
-	void Exit();
-
 public:
 	virtual void iEnter() override;
 	virtual void iUpdateLogic() override;

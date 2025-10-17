@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <imgui/imgui_impl_glfw.h>
 
 #include "Sprite.h"
 #include "RayLine.h"
@@ -7,6 +8,7 @@
 #include "InputManager.h"
 
 #include "PlayerController.h"
+#include "TweenManager.h"
 
 PlayerController::PlayerController(Entity& temp_entity, EGameState& temp_state) : 
 	entity(temp_entity), current_state(temp_state)
@@ -18,11 +20,6 @@ PlayerController::PlayerController(Entity& temp_entity, EGameState& temp_state) 
 	InsertPosibleGacoMove();
 	InsertGacoTrackers();
 	InsertWadahGaco();
-
-	GLFWwindow* window = GameManager::GetInstance().GetWindow();
-	glfwSetWindowUserPointer(window, this);
-
-	glfwSetCursorPosCallback(GameManager::GetInstance().GetWindow(), CursorPositionCallback);
 
 	InputManager::GetInstance().BindKeyFunction(std::bind(&PlayerController::CloseGame, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerOne);
 	InputManager::GetInstance().BindKeyFunction(std::bind(&PlayerController::CloseGame, this), GLFW_KEY_ESCAPE, EInputEventType::ePress, EGameState::eGameplayPlayerTwo);
@@ -53,6 +50,21 @@ void PlayerController::ResetSelect()
 	id_last = 0;
 }
 
+void PlayerController::BindingCallback()
+{
+	GLFWwindow* window = GameManager::GetInstance().GetWindow();
+	ImGui_ImplGlfw_RestoreCallbacks(window);
+	glfwSetWindowUserPointer(window, this);
+	glfwSetCursorPosCallback(window, CursorPositionCallback);
+}
+
+void PlayerController::UnBindingCallback()
+{
+	GLFWwindow* window = GameManager::GetInstance().GetWindow();
+	glfwSetWindowUserPointer(window, nullptr);
+	std::cout << "unbind" << std::endl;
+}
+
 void PlayerController::CursorPositionCallback(GLFWwindow* window, double xpos, double ypos)
 {
     PlayerController* player = static_cast<PlayerController*>(glfwGetWindowUserPointer(window));
@@ -64,8 +76,10 @@ void PlayerController::CursorPositionCallback(GLFWwindow* window, double xpos, d
 
 void PlayerController::CloseGame()
 {
-	GameManager::GetInstance().SetIsExit(true);
-	glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);
+	/*GameManager::GetInstance().SetIsExit(true);
+	glfwSetWindowShouldClose(GameManager::GetInstance().GetWindow(), GLFW_TRUE);*/
+	//GameManager::GetInstance().GetGameState().ChangeState(EGameState::ePauseMenu);
+	GameManager::GetInstance().GetGameState().ChangeState(EGameState::eMainMenu);
 }
 
 void PlayerController::InsertPosibleGacoMove()
@@ -179,13 +193,17 @@ void PlayerController::MoveCursor()
 void PlayerController::SelectEntity()
 {
 	int temp = ray_line->ShootRayLine();
+	std::cout << "Shoot" << std::endl;
 
 	if (temp == 0) return;
+
+	std::cout << "ID != 0" << std::endl;
 
 	if (current_select_state == ESelectState::eNone)
 	{
 		if (!entity.GetComponent<Sprite>(temp)) return;
 
+		std::cout << "SELECT JEMBOT" << std::endl;
 		current_select_state = ESelectState::eSelect;
 
 		id_entity_selected = temp;
@@ -246,6 +264,9 @@ void PlayerController::PlaceingGaco(int id)
 		SetPositionGaco(i);
 		break;
 	}
+
+	UpdateWadahGaco();
+	UpdateWindowWadahGaco();
 }
 
 void PlayerController::MoveGaco(int id)
@@ -374,6 +395,9 @@ void PlayerController::CheckWinCondition()
 
 		std::string temp_s = (temp == 1) ? "player 1 menang" : "player 2 menang";
 		std::cout << temp_s << std::endl;
+		//GameManager::GetInstance().GetGameState().ChangeState(EGameState::eMainMenu);
+		GameManager::GetInstance().UpdateResultGame(temp_s);
+		GameManager::GetInstance().GetGameState().ChangeState(EGameState::eGameOver);
 	}
 }
 

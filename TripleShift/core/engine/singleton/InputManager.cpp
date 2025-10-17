@@ -4,6 +4,12 @@
 
 #include "InputManager.h"
 
+void InputManager::UpdateInputAction()
+{
+    UpdateKeyBindings(GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent));
+    UpdateMouseBindings(GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent));
+}
+
 void InputManager::InvokeBinding(const auto& bind, EInputEventType type)
 {
     if (bind.actionCommand[int(type)]) bind.actionCommand[int(type)]->Execute();
@@ -55,11 +61,20 @@ void InputManager::UpdateMouseBindings(EGameState turn)
 {
     switch (turn)
     {
+    case EGameState::eMainMenu:
+        mMouseBindings.clear();
+        break;
     case EGameState::eGameplayPlayerOne:
         mMouseBindings = mPlayerOneMouseBindings;
         break;
     case EGameState::eGameplayPlayerTwo:
         mMouseBindings = mPlayerTwoMouseBindings;
+        break;
+    case EGameState::ePauseMenu:
+        mMouseBindings.clear();
+        break;
+    case EGameState::eGameOver:
+        mMouseBindings.clear();
         break;
     case EGameState::eNone:
         break;
@@ -85,8 +100,7 @@ bool InputManager::IsMouseReleased(int key)
 
 void InputManager::iInit()
 {
-    UpdateKeyBindings(GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent));
-    UpdateMouseBindings(GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eCurrent));
+    UpdateInputAction();
 }
 
 void InputManager::iUpdate()

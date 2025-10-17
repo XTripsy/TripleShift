@@ -6,6 +6,7 @@
 #include <glm/glm.hpp>
 #include "singleton.h"
 #include "GameState.h"
+#include <string>
 
 class TurnTimer;
 
@@ -25,6 +26,9 @@ public:
 
 	GameState& GetGameState();
 
+	void UpdateResultGame(std::string temp);
+	std::string GetResultGame();
+
 private:
 	GLFWwindow* window;
 	glm::vec2* size_window;
@@ -32,6 +36,8 @@ private:
 	bool b_is_exit;
 
 	std::unique_ptr<GameState> game_state;
+
+	std::string result_game;
 
 public:
 	virtual void iInit() override;

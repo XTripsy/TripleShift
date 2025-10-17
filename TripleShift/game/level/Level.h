@@ -2,10 +2,10 @@
 #define LEVEL_H
 
 #include <nlohmann/json.hpp>
+using json = nlohmann::json;
+
 #include "TextBlock.h"
 #include "Button.h"
-
-using json = nlohmann::json;
 
 class ShaderProgram;
 class Entity;
@@ -24,7 +24,8 @@ public:
 
     Entity* GetEntity();
     SpriteSystem* GetSpriteSystem();
-    //bool GetButtonIsClicked(std::string button);
+
+    int GetButtonID();
 
 private:
     void CreateEntity();
@@ -37,6 +38,8 @@ private:
 
     Entity* entity;
     SpriteSystem* sprite_system;
+
+    int id_button_click;
 
 };
 

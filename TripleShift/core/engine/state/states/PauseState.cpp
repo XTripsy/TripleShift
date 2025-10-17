@@ -25,43 +25,33 @@ void PauseState::UnPause()
 
 void PauseState::iEnter()
 {
+	ImGuiIO& io = ImGui::GetIO();
+	io.ClearInputKeys();
+
 	std::cout << "Pausee" << std::endl;
+	glfwSetCursor(GameManager::GetInstance().GetWindow(), nullptr);
 	level->LoadLevel("pause_level.json");
 }
 
 void PauseState::iUpdateLogic()
 {
-	GameState& state = GameManager::GetInstance().GetGameState();
+	int id = level->GetButtonID();
 
-	/*if (level->GetButtonIsClicked("resume"))
-		state.ChangeState(state.GetEnumState(ETrasition::ePrevious));
+	if (id == 1)
+		GameManager::GetInstance().GetGameState().ChangeState(GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious));
 
-	if (level->GetButtonIsClicked("main menu"))
-		state.ChangeState(EGameState::eMainMenu);*/
+	if (id == 2)
+		GameManager::GetInstance().GetGameState().ChangeState(EGameState::eMainMenu);
 }
 
 void PauseState::iUpdateRenderObject()
 {
-	glClearColor(0.8f, 0.05f, 0.1f, 1.0f);
+	level->UpdateRenderObject();
 }
 
 void PauseState::iUpdateRenderUI()
 {
-	ImGui::SetNextWindowPos(ImVec2(GameManager::GetInstance().GetSizeWindow().x / 2 - 75, GameManager::GetInstance().GetSizeWindow().y / 2));
-	ImGui::SetNextWindowSize(ImGui::GetIO().DisplaySize);
-	ImGui::SetNextWindowBgAlpha(0.0f);
-	ImGui::Begin("##InvisibleWindow", nullptr,
-		ImGuiWindowFlags_NoTitleBar |
-		ImGuiWindowFlags_NoResize |
-		ImGuiWindowFlags_AlwaysAutoResize |
-		ImGuiWindowFlags_NoScrollbar |
-		ImGuiWindowFlags_NoScrollWithMouse |
-		ImGuiWindowFlags_NoBackground
-	);
-
 	level->UpdateRenderUI();
-
-	ImGui::End();
 }
 
 void PauseState::iExit()

@@ -28,6 +28,8 @@ public:
 public:
 	void SetFunctionUpdateState(std::function<void()> temp);
 	void ResetSelect();
+	void BindingCallback();
+	void UnBindingCallback();
 
 private:
 	static void CursorPositionCallback(GLFWwindow* window, double xpos, double ypos);

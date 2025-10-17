@@ -9,9 +9,6 @@ public:
 	MainMenuState();
 	~MainMenuState() = default;
 
-private:
-	void InputTest();
-
 public:
 	virtual void iEnter() override;
 	virtual void iUpdateLogic() override;

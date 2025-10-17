@@ -5,6 +5,7 @@
 #include "PauseState.h"
 #include "GameOverState.h"
 
+#include <imgui/imgui.h>
 #include "GameState.h"
 
 void GameState::Init()
@@ -17,7 +18,7 @@ void GameState::Init()
 
 	current_state = states[EGameState::eMainMenu].get();
 	current_state->iEnter();
-	ChangeState(EGameState::eGameplayPlayerOne);
+	//ChangeState(EGameState::eGameOver);
 }
 
 void GameState::UpdateLogic()
@@ -44,7 +45,7 @@ void GameState::ChangeState(EGameState state)
 	eCurrent_enum = state;
 	current_state->iEnter();
 	eNext_enum = EGameState::eNone;
-	InputManager::GetInstance().UpdateKeyBindings(eCurrent_enum);
+	InputManager::GetInstance().UpdateInputAction();
 }
 
 state& GameState::GetCurrentState()

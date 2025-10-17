@@ -4,36 +4,48 @@
     },
 
     "UI": {
+        "title": {
+            "id": 0,
 
-        "textblock": {
-            "title": {
-                "label": "TripleShift",
-                "size": 2
+            "components": {
+                "transform": {
+                    "position": [ 300, 0 ],
+                    "scale": [ 5, 5 ]
+                },
+
+                "textblock": {
+                    "label": "main menu"
+                }
             }
         },
+        "play": {
+            "id": 1,
 
-        "button": {
-            "play": {
-                "label": "play",
-                "size": [ 150, 20 ]
-            },
+            "components": {
+                "transform": {
+                    "position": [ 425, 200 ],
+                    "scale": [ 100, 40 ]
+                },
 
-            "settings": {
-                "label": "settings",
-                "size": [ 150, 20 ]
-            },
+                "button": {
+                    "label": "play"
+                }
+            }
+        },
+        "exit": {
+            "id": 2,
 
-            "credits": {
-                "label": "credits",
-                "size": [ 150, 20 ]
-            },
+            "components": {
+                "transform": {
+                    "position": [ 425, 250 ],
+                    "scale": [ 100, 40 ]
+                },
 
-            "exit": {
-                "label": "exit",
-                "size": [ 150, 20 ]
+                "button": {
+                    "label": "exit"
+                }
             }
         }
-
     }
 
 }

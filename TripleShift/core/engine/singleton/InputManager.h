@@ -28,6 +28,8 @@ public:
 	~InputManager() = default;
 
 public:
+	void UpdateInputAction();
+
 	template<typename TCommand>
 	void BindKeyAction(int key, EInputEventType type, EGameState turn)
 	{
@@ -98,6 +100,7 @@ public:
 		}
 	}
 
+private:
 	void InvokeBinding(const auto& bind, EInputEventType type);
 
 	void UpdateKeyBindings(EGameState turn);

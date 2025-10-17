@@ -97,6 +97,10 @@ void GameplayState::iEnter()
 	ImGuiIO& io = ImGui::GetIO();
 	io.ConfigFlags |= ImGuiConfigFlags_NoMouseCursorChange;
 
+	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eNext) != EGameState::eGameplayPlayerOne &&
+		GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eNext) != EGameState::eGameplayPlayerTwo)
+		player_controller->BindingCallback();
+
 	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious) != EGameState::eGameplayPlayerOne &&
 		GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::ePrevious) != EGameState::eGameplayPlayerTwo)
 		level->LoadLevel("gameplay_level.json");
@@ -127,5 +131,7 @@ void GameplayState::iUpdateRenderUI()
 
 void GameplayState::iExit()
 {
-
+	if (GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eNext) != EGameState::eGameplayPlayerOne &&
+		GameManager::GetInstance().GetGameState().GetEnumState(ETrasition::eNext) != EGameState::eGameplayPlayerTwo)
+		player_controller->UnBindingCallback();
 }

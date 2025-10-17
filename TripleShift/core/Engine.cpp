@@ -65,6 +65,8 @@ void Engine::UPDATE()
 
     while (!glfwWindowShouldClose(game_manager->GetWindow()))
     {
+        glfwPollEvents();
+
         time_manager->iUpdate();
         input_manager->iUpdate();
         game_manager->iUpdate();
@@ -72,7 +74,6 @@ void Engine::UPDATE()
         render_manager->iUpdate();
         ui_manager->iUpdate();
 
-        glfwPollEvents();
         glfwSwapBuffers(game_manager->GetWindow());
 
         if (glfwWindowShouldClose(game_manager->GetWindow()) && !game_manager->GetIsExit())

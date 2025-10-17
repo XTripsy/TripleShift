@@ -10,13 +10,12 @@ public:
     std::string label;
     glm::vec2 position;
     glm::vec2 size;
-    bool bIsClicked;
 
 public:
     void Draw()
     {
         ImGui::SetCursorPos(ImVec2(position.x, position.y));
-        bIsClicked = ImGui::Button(label.c_str(), ImVec2(size.x, size.y));
+        ImGui::Button(label.c_str(), ImVec2(size.x, size.y));
     }
 };
 

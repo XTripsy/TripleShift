@@ -49,6 +49,16 @@ GameState& GameManager::GetGameState()
 	return *game_state.get();
 }
 
+void GameManager::UpdateResultGame(std::string temp)
+{
+	result_game = temp;
+}
+
+std::string GameManager::GetResultGame()
+{
+	return result_game;
+}
+
 void GameManager::iInit()
 {
 	game_state = std::make_unique<GameState>();
